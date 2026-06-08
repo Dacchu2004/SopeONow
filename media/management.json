@@ -1,0 +1,509 @@
+{
+    "dttm": "Mar 24 23 11:30",
+    "graphs": {
+        "AccidentEmergency": {
+            "KPI": 3600,
+            "Management": {},
+            "interval": {
+                "barline-1": {
+                    "total": [
+                        142,
+                        9240
+                    ],
+                    "x": [
+                        "12am - 2am",
+                        "2am - 4am",
+                        "4am - 6am",
+                        "6am - 8am",
+                        "8am - 10am",
+                        "10am - 12pm",
+                        "12pm - 2pm",
+                        "2pm - 4pm",
+                        "4pm - 6pm",
+                        "6pm - 8pm",
+                        "8pm - 10pm",
+                        "10pm - 12am"
+                    ],
+                    "y": [
+                        {
+                            "type": "column",
+                            "data": [
+                                28,
+                                8,
+                                12,
+                                34,
+                                6,
+                                18,
+                                46,
+                                32,
+                                58,
+                                9,
+                                53,
+                                42
+                            ],
+                            "name": "Total Visits"
+                        },
+                        {
+                            "type": "line",
+                            "data": [
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200
+                            ],
+                            "name": "Avg Time"
+                        }
+                    ],
+                    "title": "Patients By Interval"
+                }
+            },
+            "triage": {
+                "comparison-1": {
+                    "total": {
+                        "Triage Done": [
+                            35,
+                            229
+                        ],
+                        "Triage Not Done": [
+                            32,
+                            0
+                        ]
+                    },
+                    "x": [
+                        "12am - 2am",
+                        "2am - 4am",
+                        "4am - 6am",
+                        "6am - 8am",
+                        "8am - 10am",
+                        "10am - 12pm",
+                        "12pm - 2pm",
+                        "2pm - 4pm",
+                        "4pm - 6pm",
+                        "6pm - 8pm",
+                        "8pm - 10pm",
+                        "10pm - 12am",
+                        "12am - 2am"
+                    ],
+                    "y": [
+                        {
+                            "type": "column",
+                            "data": [
+                                24,
+                                14,
+                                38,
+                                24,
+                                24,
+                                12,
+                                28,
+                                19,
+                                24,
+                                62,
+                                36,
+                                16,
+                                1
+                            ],
+                            "name": "Triage Done"
+                        },
+                        {
+                            "type": "line",
+                            "data": [
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200
+                            ],
+                            "name": "Triage Done"
+                        },
+                        {
+                            "type": "column",
+                            "data": [
+                                10,
+                                2,
+                                7,
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                4,
+                                12,
+                                3,
+                                1,
+                                1
+                            ],
+                            "name": "Triage Not Done"
+                        },
+                        {
+                            "type": "line",
+                            "data": [
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200
+                            ],
+                            "name": "Triage Not Done"
+                        }
+                    ],
+                    "title": "Triage Time By Interval"
+                }
+            },
+            "Zone": {
+                "barpie-1": {
+                    "bar": {
+                        "x": [
+                            "Red Zone",
+                            "Yellow Zone",
+                            "Green Zone",
+                            "Pending"
+                        ],
+                        "y": [
+                            {
+                                "type": "column",
+                                "data": [
+                                    28,
+                                    46,
+                                    32,
+                                    58
+                                ],
+                                "name": "Total Visits"
+                            },
+                            {
+                                "type": "line",
+                                "data": [
+                                    1200,
+                                    1200,
+                                    1200,
+                                    1200
+                                ],
+                                "name": "Avg Time"
+                            }
+                        ]
+                    },
+                    "pie": {
+                        "x": [
+                            "Red Zone",
+                            "Yellow Zone",
+                            "Green Zone",
+                            "Pending"
+                        ],
+                        "type": "donut",
+                        "y": [
+                            28,
+                            46,
+                            32,
+                            58
+                        ],
+                        "time": [
+                            1200,
+                            1200,
+                            1200,
+                            1200
+                        ]
+                    },
+                    "title": "Patients by Zone"
+                }
+            },
+            "Doctor": {
+                "barline-1": {
+                    "total": [
+                        142,
+                        9240
+                    ],
+                    "x": [
+                        "DR. NA...",
+                        "DR. AY...",
+                        "DR. DO...",
+                        "DR. EM...",
+                        "DR. MO...",
+                        "DR. HA...",
+                        "DR. ES...",
+                        "DR. AB...",
+                        "ALL E...",
+                        "DR. US...",
+                        "DR. AH...",
+                        "DR. MA..."
+                    ],
+                    "y": [
+                        {
+                            "type": "column",
+                            "data": [
+                                28,
+                                8,
+                                12,
+                                34,
+                                6,
+                                18,
+                                46,
+                                32,
+                                58,
+                                9,
+                                53,
+                                42
+                            ],
+                            "name": "Total Visits"
+                        },
+                        {
+                            "type": "line",
+                            "data": [
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200,
+                                1200
+                            ],
+                            "name": "Avg Time"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "inprogress": {
+        "inprogress": 46,
+        "inprogress_tm": 11280,
+        "waiting_count": 46,
+        "pdTriage": {
+            "count": 18,
+            "time": 9240
+        },
+        "pdConsultation": {
+            "count": 28,
+            "time": 2040
+        },
+        "pdDischarge": {
+            "count": 0,
+            "time": 0
+        }
+    },
+    "completed": {
+        "completed": 142,
+        "avg_act_tm": 9240,
+        "compliance": 100,
+        "Time_Based": {
+            "Before_Noon": {
+                "time": 9240,
+                "count": 71
+            },
+            "After_Noon": {
+                "time": 9240,
+                "count": 71
+            }
+        },
+        "Payor": {
+            "Self_Pay": {
+                "time": 9240,
+                "count": 58
+            },
+            "Insurance": {
+                "time": 2040,
+                "count": 86
+            }
+        },
+        "Residency": {
+            "International": {
+                "time": 9240,
+                "count": 78
+            },
+            "Local": {
+                "time": 2040,
+                "count": 86
+            }
+        },
+        "KPI_BASED": {
+            "met1h": {
+                "time": 2040,
+                "count": 142
+            }
+        }
+    },
+    "key_metrics": {
+        "total": {
+            "count": 142
+        },
+        "triage_done": {
+            "count": 35,
+            "time": 2040
+        },
+        "triage_waiting": {
+            "count": 32,
+            "time": 9240
+        },
+        "cons_done": {
+            "count": 34,
+            "time": 2040
+        },
+        "cons_waiting": {
+            "count": 33,
+            "time": 863477
+        },
+        "in_zone": {
+            "count": 17,
+            "time": 9240
+        },
+        "ip_transfers": {
+            "completed": {
+                "count": 18,
+                "time": 2040
+            },
+            "inprogress": {
+                "count": 0,
+                "time": 0
+            }
+        },
+        "treatment": {
+            "count": 17,
+            "time": 9240
+        },
+        "registration": {
+            "count": 1,
+            "time": 9240
+        },
+        "lab_processing": {
+            "count": 1,
+            "time": 9240
+        },
+        "radiology_processing": {
+            "count": 1,
+            "time": 9240
+        }
+    },
+    "zonestats": {
+        "red": {
+            "total_visits_count": 131,
+            "active_count": 28,
+            "discharge_count": 0,
+            "avg_triage_count": 131,
+            "avg_triage_tm": 9240,
+            "avg_visit_count": 0,
+            "avg_visit_tm": 2040,
+            "avg_cons_count": 131,
+            "avg_cons_tm": 2040,
+            "avg_zone_count": 0,
+            "avg_zone_tm": 2040
+        },
+        "yellow": {
+            "total_visits_count": 18,
+            "active_count": 24,
+            "discharge_count": 6,
+            "avg_triage_count": 18,
+            "avg_triage_tm": 9240,
+            "avg_visit_count": 6,
+            "avg_visit_tm": 2040,
+            "avg_cons_count": 18,
+            "avg_cons_tm": 9240,
+            "avg_zone_count": 6,
+            "avg_zone_tm": 9240
+        },
+        "green": {
+            "total_visits_count": 0,
+            "active_count": 0,
+            "discharge_count": 0,
+            "avg_triage_count": 0,
+            "avg_triage_tm": 2040,
+            "avg_visit_count": 0,
+            "avg_visit_tm": 2040,
+            "avg_cons_count": 0,
+            "avg_cons_tm": 2040,
+            "avg_zone_count": 0,
+            "avg_zone_tm": 9240
+        },
+        "pending": {
+            "total_visits_count": 58,
+            "active_count": 58,
+            "discharge_count": 0,
+            "avg_triage_count": 0,
+            "avg_triage_tm": 0,
+            "avg_visit_count": 0,
+            "avg_visit_tm": 0,
+            "avg_cons_count": 0,
+            "avg_cons_tm": 0,
+            "avg_zone_count": 0,
+            "avg_zone_tm": 0
+        }
+    },
+    "docstats": [
+        {
+            "doc_name": "Dr.Alkmal El Swami",
+            "count": 32,
+            "avg_visit_tm": 2040
+        },
+        {
+            "doc_name": "Dr.Ehab Adeb",
+            "count": 32,
+            "avg_visit_tm": 9240
+        },
+        {
+            "doc_name": "Dr.Alkmal El Swami",
+            "count": 32,
+            "avg_visit_tm": 2040
+        },
+        {
+            "doc_name": "Dr.Ehab Adeb",
+            "count": 32,
+            "avg_visit_tm": 9240
+        },
+        {
+            "doc_name": "Dr.Alkmal El Swami",
+            "count": 32,
+            "avg_visit_tm": 2040
+        },
+        {
+            "doc_name": "Dr.Ehab Adeb",
+            "count": 32,
+            "avg_visit_tm": 9240
+        },
+        {
+            "doc_name": "Dr.Alkmal El Swami",
+            "count": 32,
+            "avg_visit_tm": 2040
+        },
+        {
+            "doc_name": "Dr.Ehab Adeb",
+            "count": 32,
+            "avg_visit_tm": 9240
+        },
+        {
+            "doc_name": "Dr.Alkmal El Swami",
+            "count": 32,
+            "avg_visit_tm": 2040
+        },
+        {
+            "doc_name": "Dr.Ehab Adeb",
+            "count": 32,
+            "avg_visit_tm": 9240
+        }
+    ]
+}

@@ -1,0 +1,545 @@
+{% extends 'reporting/base.html' %}
+{% load static %}
+{% load time_filters %}
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# NAVBAR BLOCK                                                                #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{% block navbar %}
+
+    <div class="navbar-left">
+        <div class="hamburger-menu"><i class="bi bi-list"></i></div>
+        <div class="navbar-brand-logo">SN</div>
+        <div>
+            <div class="navbar-brand-text">Management Live</div>
+            <div class="navbar-subtitle">Accident &amp; Emergency</div>
+        </div>
+    </div>
+
+    <div class="navbar-right">
+        <a href="#">Home</a>
+        <a href="#">
+            Admissions <i class="bi bi-chevron-down"></i>
+        </a>
+        <span class="navbar-dttm">
+            <i class="bi bi-clock-history"></i>&nbsp;{{ dttm }}
+        </span>
+        <div class="user-avatar">AB</div>
+        <span class="material-icons" style="color: #543864; font-size: 16px; cursor: pointer;">arrow_drop_down</span>
+    </div>
+
+{% endblock %}
+
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# CONTENT BLOCK — Three-column layout: Sidebar | Key Metrics | Charts Area   #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{% block content %}
+
+
+{# ─────────────────────────────────────────────────────────────────────────── #}
+{# COLUMN 1 — ICON SIDEBAR (4vw)                                               #}
+{# ─────────────────────────────────────────────────────────────────────────── #}
+<div class="icon-sidebar">
+    <div class="sidebar-icon" title="Search">
+        <i class="bi bi-search"></i>
+    </div>
+    <div class="sidebar-icon" title="Filter">
+        <i class="bi bi-funnel"></i>
+    </div>
+    <div class="sidebar-icon" title="Calendar">
+        <i class="bi bi-calendar3"></i>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-icon" title="Ambulance">
+        <i class="bi bi-truck"></i>
+    </div>
+    <div class="sidebar-icon" title="Admissions">
+        <i class="bi bi-clipboard-plus"></i>
+    </div>
+    <div class="sidebar-icon" title="Staff">
+        <i class="bi bi-person-badge"></i>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-icon" title="Security">
+        <i class="bi bi-lock"></i>
+    </div>
+    <div class="sidebar-icon" title="Network">
+        <i class="bi bi-globe"></i>
+    </div>
+    <div class="sidebar-icon" title="Settings">
+        <i class="bi bi-person-gear"></i>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-icon active" title="Reports">
+        <i class="bi bi-bar-chart-fill"></i>
+    </div>
+</div><!-- /.icon-sidebar -->
+
+
+{# ─────────────────────────────────────────────────────────────────────────── #}
+{# COLUMN 2 — KEY METRICS PANEL (24vw)                                         #}
+{# ─────────────────────────────────────────────────────────────────────────── #}
+<div class="key-metrics-panel">
+
+    <div class="key-metrics-header">
+        <i class="bi bi-speedometer2"></i>&nbsp;Key Metrics
+    </div>
+
+    <div class="metrics-list">
+
+        <!-- 1. Registration Time -->
+        <div class="metric-row">
+            <div class="metric-label-group">
+                <div class="metric-sublabel">Queue to Registration</div>
+                <div class="metric-label">Registration Time</div>
+            </div>
+            <div class="metric-time {% if key_metrics.registration.time > 600 %}time-red{% else %}time-green{% endif %}">
+                <i class="bi bi-clock"></i>
+                {{ key_metrics.registration.time|seconds_to_hhmm }}
+            </div>
+        </div>
+
+        <!-- 2. Time to Triage -->
+        <div class="metric-row">
+            <div class="metric-label-group">
+                <div class="metric-sublabel">Registration to Triage</div>
+                <div class="metric-label">Time to Triage</div>
+            </div>
+            <div class="metric-time {% if key_metrics.triage_done.time > 900 %}time-red{% else %}time-green{% endif %}">
+                <i class="bi bi-clock"></i>
+                {{ key_metrics.triage_done.time|seconds_to_hhmm }}
+            </div>
+        </div>
+
+        <!-- 3. Time to Consult -->
+        <div class="metric-row">
+            <div class="metric-label-group">
+                <div class="metric-sublabel">Triage to Consult</div>
+                <div class="metric-label">Time to Consult</div>
+            </div>
+            <div class="metric-time {% if key_metrics.cons_done.time > 1800 %}time-red{% else %}time-green{% endif %}">
+                <i class="bi bi-clock"></i>
+                {{ key_metrics.cons_done.time|seconds_to_hhmm }}
+            </div>
+        </div>
+
+        <!-- 4. In Zone Time -->
+        <div class="metric-row">
+            <div class="metric-label-group">
+                <div class="metric-sublabel">Triage End to Discharge</div>
+                <div class="metric-label">In Zone Time</div>
+            </div>
+            <div class="metric-time {% if key_metrics.in_zone.time > 3600 %}time-red{% else %}time-green{% endif %}">
+                <i class="bi bi-clock"></i>
+                {{ key_metrics.in_zone.time|seconds_to_hhmm }}
+            </div>
+        </div>
+
+        <!-- 5. Treatment Time -->
+        <div class="metric-row">
+            <div class="metric-label-group">
+                <div class="metric-sublabel">Consultation to Discharge</div>
+                <div class="metric-label">Treatment Time</div>
+            </div>
+            <div class="metric-time {% if key_metrics.treatment.time > 5400 %}time-red{% else %}time-green{% endif %}">
+                <i class="bi bi-clock"></i>
+                {{ key_metrics.treatment.time|seconds_to_hhmm }}
+            </div>
+        </div>
+
+        <!-- 6. Lab Processing Time -->
+        <div class="metric-row">
+            <div class="metric-label-group">
+                <div class="metric-sublabel">Lab Order Request to Processing</div>
+                <div class="metric-label">Lab Processing Time</div>
+            </div>
+            <div class="metric-time {% if key_metrics.lab_processing.time > 3600 %}time-red{% else %}time-green{% endif %}">
+                <i class="bi bi-clock"></i>
+                {{ key_metrics.lab_processing.time|seconds_to_hhmm }}
+            </div>
+        </div>
+
+        <!-- 7. Radiology Processing Time -->
+        <div class="metric-row">
+            <div class="metric-label-group">
+                <div class="metric-sublabel">Radiology Order Request to Processing</div>
+                <div class="metric-label">Radiology Processing Time</div>
+            </div>
+            <div class="metric-time {% if key_metrics.radiology_processing.time > 3600 %}time-red{% else %}time-green{% endif %}">
+                <i class="bi bi-clock"></i>
+                {{ key_metrics.radiology_processing.time|seconds_to_hhmm }}
+            </div>
+        </div>
+
+        <!-- 8. IP Transfers -->
+        <div class="metric-row">
+            <div class="metric-label-group">
+                <div class="metric-sublabel">UCC Discharge to IP Bed Allotment</div>
+                <div class="metric-label">IP Transfers</div>
+            </div>
+            <div class="metric-value-group">
+                <span class="metric-count">
+                    <i class="bi bi-person-fill"></i>
+                    {{ key_metrics.ip_transfers.completed.count }}
+                </span>
+                <div class="metric-time {% if key_metrics.ip_transfers.completed.time > 1800 %}time-red{% else %}time-green{% endif %}">
+                    <i class="bi bi-clock"></i>
+                    {{ key_metrics.ip_transfers.completed.time|seconds_to_hhmm }}
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /.metrics-list -->
+
+
+    {# ── Footer: Total Visits + Visit Time + Payor/Residency breakdown ── #}
+    <div class="metrics-footer">
+
+        <div class="metrics-total-row">
+            <div class="metrics-total-box total-visits-box">
+                <div class="metrics-total-label">Total Visits</div>
+                <div class="metrics-total-number">{{ key_metrics.total.count }}</div>
+            </div>
+            <div class="metrics-total-box visit-time-box">
+                <div class="metrics-total-label">Visit Time</div>
+                <div class="metrics-total-sublabel">Reg. to Discharge</div>
+                <div class="metrics-total-number">
+                    {{ completed.avg_act_tm|seconds_to_hhmm }}
+                </div>
+            </div>
+        </div>
+
+        <div class="metrics-payor-row">
+            <!-- Insurance -->
+            <div class="payor-item">
+                <div class="payor-header">
+                    <span class="payor-dot pink"></span>
+                    <span>Insurance</span>
+                </div>
+                <div class="payor-value-row">
+                    <span class="payor-count">{{ completed.Payor.Insurance.count }}</span>
+                    <span class="payor-time {% if completed.Payor.Insurance.time > 3600 %}red{% else %}green{% endif %}">
+                         <i class="bi bi-clock"></i>
+                         {{ completed.Payor.Insurance.time|seconds_to_hhmm }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Self Pay -->
+            <div class="payor-item">
+                <div class="payor-header">
+                    <span class="payor-dot purple"></span>
+                    <span>Self Pay</span>
+                </div>
+                <div class="payor-value-row">
+                    <span class="payor-count">{{ completed.Payor.Self_Pay.count }}</span>
+                    <span class="payor-time {% if completed.Payor.Self_Pay.time > 3600 %}red{% else %}green{% endif %}">
+                         <i class="bi bi-clock"></i>
+                         {{ completed.Payor.Self_Pay.time|seconds_to_hhmm }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- International -->
+            <div class="payor-item">
+                <div class="payor-header">
+                    <span class="payor-dot blue"></span>
+                    <span>International</span>
+                </div>
+                <div class="payor-value-row">
+                    <span class="payor-count">{{ completed.Residency.International.count }}</span>
+                    <span class="payor-time {% if completed.Residency.International.time > 3600 %}red{% else %}green{% endif %}">
+                         <i class="bi bi-clock"></i>
+                         {{ completed.Residency.International.time|seconds_to_hhmm }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Local -->
+            <div class="payor-item">
+                <div class="payor-header">
+                    <span class="payor-dot gray"></span>
+                    <span>Local</span>
+                </div>
+                <div class="payor-value-row">
+                    <span class="payor-count">{{ completed.Residency.Local.count }}</span>
+                    <span class="payor-time {% if completed.Residency.Local.time > 3600 %}red{% else %}green{% endif %}">
+                         <i class="bi bi-clock"></i>
+                         {{ completed.Residency.Local.time|seconds_to_hhmm }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /.metrics-footer -->
+
+</div><!-- /.key-metrics-panel -->
+
+
+{# ─────────────────────────────────────────────────────────────────────────── #}
+{# COLUMN 3 — CHARTS AREA (72vw)                                               #}
+{# ─────────────────────────────────────────────────────────────────────────── #}
+<div class="charts-area">
+
+    <!-- Row 1: Zone Statistics + Traige by Interval Chart -->
+    <div class="charts-row top-row">
+        <!-- Zone Statistics Card -->
+        <div class="zone-stats-card">
+            {# 4-cell coloured header row - styled as pills #}
+            <div class="zone-stats-header">
+                <div class="zone-header-cell">Zone Statistics</div>
+                <div class="zone-header-cell zone-header-green">Green Zone</div>
+                <div class="zone-header-cell zone-header-yellow">Yellow Zone</div>
+                <div class="zone-header-cell zone-header-red">Red Zone</div>
+            </div>
+
+            {# Data rows — 6 metrics × 3 zones #}
+            <table class="zone-table">
+                <tbody>
+                    <tr>
+                        <td>
+                            <i class="bi bi-people row-icon"></i>Total Visits
+                        </td>
+                        <td class="zone-count">{{ zonestats.green.total_visits_count }}</td>
+                        <td class="zone-count">{{ zonestats.yellow.total_visits_count }}</td>
+                        <td class="zone-count">{{ zonestats.red.total_visits_count }}</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i class="bi bi-activity row-icon"></i>Active
+                        </td>
+                        <td class="zone-count">{{ zonestats.green.active_count }}</td>
+                        <td class="zone-count">{{ zonestats.yellow.active_count }}</td>
+                        <td class="zone-count">{{ zonestats.red.active_count }}</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i class="bi bi-box-arrow-right row-icon"></i>Discharged
+                        </td>
+                        <td class="zone-count">{{ zonestats.green.discharge_count }}</td>
+                        <td class="zone-count">{{ zonestats.yellow.discharge_count }}</td>
+                        <td class="zone-count">{{ zonestats.red.discharge_count }}</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i class="bi bi-stopwatch clock-icon"></i>Average Triage Time
+                        </td>
+                        <td>
+                            <span class="zone-time-pill {% if zonestats.green.avg_triage_tm > 300 %}red{% elif zonestats.green.avg_triage_tm > 120 %}yellow{% else %}green{% endif %}">
+                                {{ zonestats.green.avg_triage_tm|seconds_to_hhmm }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="zone-time-pill {% if zonestats.yellow.avg_triage_tm > 300 %}red{% elif zonestats.yellow.avg_triage_tm > 120 %}yellow{% else %}green{% endif %}">
+                                {{ zonestats.yellow.avg_triage_tm|seconds_to_hhmm }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="zone-time-pill {% if zonestats.red.avg_triage_tm > 300 %}red{% elif zonestats.red.avg_triage_tm > 120 %}yellow{% else %}green{% endif %}">
+                                {{ zonestats.red.avg_triage_tm|seconds_to_hhmm }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i class="bi bi-pause-circle clock-icon"></i>Average Hold time
+                        </td>
+                        <td>
+                            <span class="zone-time-pill {% if zonestats.green.avg_zone_tm > 3600 %}red{% elif zonestats.green.avg_zone_tm > 1800 %}yellow{% else %}green{% endif %}">
+                                {{ zonestats.green.avg_zone_tm|seconds_to_hhmm }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="zone-time-pill {% if zonestats.yellow.avg_zone_tm > 3600 %}red{% elif zonestats.yellow.avg_zone_tm > 1800 %}yellow{% else %}green{% endif %}">
+                                {{ zonestats.yellow.avg_zone_tm|seconds_to_hhmm }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="zone-time-pill {% if zonestats.red.avg_zone_tm > 3600 %}red{% elif zonestats.red.avg_zone_tm > 1800 %}yellow{% else %}green{% endif %}">
+                                {{ zonestats.red.avg_zone_tm|seconds_to_hhmm }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i class="bi bi-clock clock-icon"></i>Average Visit Time
+                        </td>
+                        <td>
+                            <span class="zone-time-pill {% if zonestats.green.avg_visit_tm > 5400 %}red{% elif zonestats.green.avg_visit_tm > 3600 %}yellow{% else %}green{% endif %}">
+                                {{ zonestats.green.avg_visit_tm|seconds_to_hhmm }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="zone-time-pill {% if zonestats.yellow.avg_visit_tm > 5400 %}red{% elif zonestats.yellow.avg_visit_tm > 3600 %}yellow{% else %}green{% endif %}">
+                                {{ zonestats.yellow.avg_visit_tm|seconds_to_hhmm }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="zone-time-pill {% if zonestats.red.avg_visit_tm > 5400 %}red{% elif zonestats.red.avg_visit_tm > 3600 %}yellow{% else %}green{% endif %}">
+                                {{ zonestats.red.avg_visit_tm|seconds_to_hhmm }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Traige by Interval Chart Card -->
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <span>Traige by <span style="color: var(--accent-pink);">Interval</span></span>
+            </div>
+            <div id="chart-triage-interval" class="chart-body"></div>
+        </div>
+    </div>
+
+    <!-- Row 2: Three Middle Charts Side-by-Side -->
+    <div class="charts-row middle-row">
+        <!-- Chart 3: Triage by Zone -->
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <span>Triage by <span style="color: var(--accent-pink);">Zone</span></span>
+            </div>
+            <div id="chart-triage-zone" class="chart-body"></div>
+        </div>
+
+        <!-- Chart 1: Patients by Interval -->
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <span>Patients by <span style="color: var(--accent-pink);">Interval</span></span>
+            </div>
+            <div id="chart-patients-interval" class="chart-body"></div>
+        </div>
+
+        <!-- Chart 4: Patients by Doctor -->
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <span>Patients by <span style="color: var(--accent-pink);">Doctor</span></span>
+            </div>
+            <div id="chart-patients-doctor" class="chart-body"></div>
+        </div>
+    </div>
+
+    <!-- Row 3: Current Waiting Status description + For Triage/For Consultation cards + Doctor Statistics table -->
+    <div class="charts-row bottom-row">
+        <!-- Waiting Status Description Card -->
+        <div class="waiting-status-desc-card">
+            <div class="waiting-status-subtitle">Current</div>
+            <div class="waiting-status-title">Waiting Status</div>
+            <div class="waiting-status-graphic">
+                <svg viewBox="0 0 100 100" class="waiting-svg">
+                    <!-- Sitting person silhouette -->
+                    <path d="M48,25 A7,7 0 1,1 48,11 A7,7 0 1,1 48,25 M38,45 C38,36 45,32 52,32 C59,32 65,37 65,45 L65,58 C65,61 63,64 60,64 C57,64 56,62 56,59 L56,47 C56,44 53,41 50,41 C47,41 45,44 45,47 L45,68 C45,71 43,73 40,73 C37,73 35,71 35,68 L35,45" fill="#a0aec0"/>
+                    <!-- Clock outline -->
+                    <circle cx="70" cy="65" r="13" stroke="#a0aec0" stroke-width="2" fill="none" />
+                    <line x1="70" y1="65" x2="70" y2="58" stroke="#a0aec0" stroke-width="2" stroke-linecap="round" />
+                    <line x1="70" y1="65" x2="75" y2="65" stroke="#a0aec0" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Stacked Waiting Cards: For Triage & For Consultation -->
+        <div class="waiting-cards-stack">
+            <!-- For Triage Box -->
+            <div class="waiting-card">
+                <div class="waiting-card-header triage-header">
+                    <i class="bi bi-circle-fill green-dot"></i>
+                    <span>For Triage</span>
+                </div>
+                <div class="waiting-card-body">
+                    <div class="waiting-card-count">{{ inprogress.pdTriage.count }}</div>
+                    <div class="waiting-card-time {% if inprogress.pdTriage.time > 1800 %}time-red{% else %}time-green{% endif %}">
+                        <i class="bi bi-clock"></i>
+                        {{ inprogress.pdTriage.time|seconds_to_hhmm }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- For Consultation Box -->
+            <div class="waiting-card">
+                <div class="waiting-card-header consult-header">
+                    <i class="bi bi-circle-fill green-dot"></i>
+                    <span>For Consultation</span>
+                </div>
+                <div class="waiting-card-body">
+                    <div class="waiting-card-count">{{ inprogress.pdConsultation.count }}</div>
+                    <div class="waiting-card-time {% if inprogress.pdConsultation.time > 1800 %}time-red{% else %}time-green{% endif %}">
+                        <i class="bi bi-clock"></i>
+                        {{ inprogress.pdConsultation.time|seconds_to_hhmm }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor Statistics Table Card -->
+        <div class="doctor-stats-card">
+            <div class="doctor-stats-header">
+                <div class="doctor-stats-header-overlay"></div>
+                <div class="doctor-stats-header-content">
+                    <span class="doctor-stats-title">
+                        <i class="material-icons" style="font-size: 28px; color: white; vertical-align: middle;">person</i>
+                        Doctor Statistics
+                    </span>
+                    <div class="doctor-search-wrapper">
+                        <i class="material-icons search-icon">search</i>
+                        <input type="text" id="customDoctorSearch" placeholder="Search here...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="doctor-table-wrapper">
+                <table id="doctorTable" class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Patients</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doc in docstats %}
+                        <tr>
+                            <td>{{ doc.doc_name }}</td>
+                            <td>
+                                <span class="doctor-count-badge">
+                                    {{ doc.count }}
+                                </span>
+                            </td>
+                            <td class="doctor-time {% if doc.avg_visit_tm > 1800 %}time-red{% else %}time-green{% endif %}"
+                                data-order="{{ doc.avg_visit_tm }}"
+                                data-seconds="{{ doc.avg_visit_tm }}">
+                                <i class="bi bi-clock"></i>
+                                {{ doc.avg_visit_tm|seconds_to_hhmm }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# EXTRA JS BLOCK                                                               #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{% block extra_js %}
+
+    <script>
+        var dashboardData = JSON.parse("{{ jsonData|escapejs }}");
+    </script>
+    <script src="{% static 'reporting/js/dashboard.js' %}"></script>
+
+{% endblock %}
