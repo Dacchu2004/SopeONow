@@ -30,3 +30,7 @@ Thumbs.db
 *.bak
 *.tmp
 *.log
+
+# Project specific ignores
+VIDEO_SCRIPT.md
+
