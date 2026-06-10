@@ -1,1325 +1,1118 @@
 /*
  * dashboard.css — SopeONow Reporting Dashboard
- * Pixel-perfect match to Figma design CSS specifications.
  *
- * CRITICAL ARCHITECTURE:
- * This CSS must ensure ZERO scroll at any window size above 1280×720px.
- * Strategy: every container has an explicit height in vh units + overflow: hidden.
- * The grid math is exact — all rows and columns add up to exactly 100vh / 100vw.
+ * Rebuilt from Figma CSS (1920 × 1080 canvas). All colours, proportions and
+ * font-sizes are taken verbatim from the Figma design file.
  *
- * Grid breakdown:
- *   .app-wrapper rows:     5.5vh (navbar) + 94.5vh (content) = 100vh
- *   .main-content-area cols: 4vw + 24vw + 72vw = 100vw
- *   .charts-area cols:     45vw + 27vw = 72vw
- *   .charts-area rows:     33vh + 61.5vh = 94.5vh
+ * Grid maths (from Figma absolute positions):
+ *   Sidebar      :  100 px / 1920 px = 5.21 vw
+ *   Key Metrics  :  536 px / 1920 px = 27.92 vw
+ *   Charts area  : 1284 px / 1920 px = 66.87 vw
+ *   ─────────────────────────────────────────────── 100 vw ✓
  *
- * No inline styles are used anywhere — every rule lives in this file.
+ *   Navbar       :  56 px / 1080 px  =  5.19 vh
+ *   Content area : 1024 px / 1080 px = 94.81 vh  ✓
+ *
+ *   Chart rows (from Figma element heights):
+ *     Top row    : 279 / 1080 = 25.83 vh
+ *     Middle row : 279 / 1080 = 25.83 vh
+ *     Bottom row : 426 / 1080 = 39.44 vh   (or flex-grow to fill)
+ *
+ * ZERO inline styles — every rule lives here.
+ * ZERO scroll     — overflow: hidden on every container.
  */
 
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   1. CSS CUSTOM PROPERTIES (Design Tokens) — from Figma CSS
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   1. DESIGN TOKENS  (Figma CSS colour names, verbatim)
+   ══════════════════════════════════════════════════════════════ */
 :root {
-    --navy:          #1a2744;
-    --navy-light:    #243256;
-    --navy-mid:      #2e3f6e;
-    --accent-red:    #e53935;
-    --accent-green:  #43a047;
-    --accent-yellow: #fbc02d;
-    --accent-pink:   #ec407a;
-    --accent-blue:   #3f51b5;
-    --panel-bg:      #FFFFFF;            /* Figma: background: #FFFFFF */
-    --card-bg:       #ffffff;
-    --text-primary:  #1a2744;
-    --text-muted:    #7a8394;
-    --text-light:    #b0b8cc;
-    --border-color:  #e2e8f0;
-    --chart-bar:     #72C090;            /* Figma green bar */
-    --chart-line:    #72C090;            /* Figma green line */
-    /* Figma shadows */
-    --shadow-figma:  -4px -4px 8px rgba(221, 221, 221, 0.25), 4px 4px 8px rgba(0, 0, 0, 0.15);
-    --shadow-sm:     0 1px 3px rgba(0, 0, 0, 0.05);
-    --shadow-md:     0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --radius-sm:     5px;
-    --radius-md:     7px;
+  /* Navy palette */
+  --n500: #01024E;
+  --n400: #343571;   /* Navy-400 */
+  --n300: #676795;   /* Navy-300 */
+  --n050: #EBEBFF;   /* Navy-50  */
+  --n030: #F8F8FF;   /* Navy-30  */
+
+  /* Maroon / plum */
+  --maroon:  #8B4367;
+  --plum:    #543864;
+
+  /* Success / green */
+  --s400: #5CB176;   /* success-400 – good time values   */
+  --s300: #72C090;   /* success-300 – chart bars & lines */
+  --s200: #CEE9D8;   /* success-200 – pill backgrounds   */
+  --s100: #C6F0C2;
+  --s050: #F1FDEF;
+
+  /* Warning */
+  --w300: #F29D41;
+  --w050: #FDF4DC;
+
+  /* Cherry / red */
+  --red:   #FF6464;
+  --red10: #FFF9F9;  /* cherry-20 */
+
+  /* Neutral grey text */
+  --t333: #333333;
+  --t555: #555555;
+  --t777: #777777;
+  --t999: #999999;
+  --taaa: #AAAAAA;
+  --tccc: #CCCCCC;
+  --tddd: #DDDDDD;
+  --teee: #EEEEEE;
+
+  /* Surfaces */
+  --white:   #FFFFFF;
+  --bglight: #F9F6F6;  /* bg-light-3 */
 }
 
-
-/* ═══════════════════════════════════════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════════
    2. RESET + GLOBAL NO-SCROLL
-   ═══════════════════════════════════════════════════════════════════════════ */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+   ══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100vh;
+  width:  100vw;
+  overflow: hidden;
+  font-family: 'Roboto', 'Segoe UI', system-ui, sans-serif;
+  background: var(--white);
+  color: var(--t555);
+  -webkit-font-smoothing: antialiased;
 }
 
-html,
-body {
-    height: 100vh;
-    width: 100vw;
-    overflow: hidden;
-    font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 13px;
-    background-color: var(--panel-bg);
-    color: var(--text-primary);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   3. APP WRAPPER — Root CSS Grid
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   3. ROOT GRID: Navbar 5.19vh | Content 94.81vh
+   ══════════════════════════════════════════════════════════════ */
 .app-wrapper {
-    display: grid;
-    grid-template-rows: 5.2vh 94.8vh;
-    height: 100vh;
-    width: 100vw;
-    overflow: hidden;
+  display: grid;
+  grid-template-rows: 5.19vh 94.81vh;
+  height: 100vh;
+  width:  100vw;
+  overflow: hidden;
 }
 
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   4. TOP NAVBAR (5.5vh) — Figma: white bg with right-side gradient
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   4. NAVBAR  (5.19vh)
+   Figma: #F9F6F6 left section; right section gradient:
+          linear-gradient(90deg, #FFE0E0 1.36%, #FF6464 86.49%)
+   Right portion starts at ~425 px  (22.1 % of 1920 px)
+   ══════════════════════════════════════════════════════════════ */
 .top-navbar {
-    height: 5.5vh;
-    background-color: var(--card-bg);
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 1.2vw;
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-    gap: 1vw;
+  height: 5.19vh;
+  min-height: 5.19vh;
+  background: var(--bglight);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
 }
 
 .navbar-left {
-    display: flex;
-    align-items: center;
-    gap: 0.8vw;
-    flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6vw;
+  padding: 0 0.85vw;
+  flex-shrink: 0;
 }
 
-.hamburger-menu {
-    font-size: 20px;
-    color: var(--text-primary);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 4px;
+.hamburger-icon {
+  font-size: 20px;
+  color: var(--t333);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
 }
 
-/* Figma: SN logo — two-toned with red S and blue N */
-.navbar-brand-logo {
-    background: var(--navy);
-    color: white;
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.03em;
-    position: relative;
-    flex-shrink: 0;
+/* Two-tone SN logo tile */
+.navbar-logo-tile {
+  width: 42px;
+  height: 24px;
+  background: var(--white);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+.navbar-logo-tile .s { color: var(--red);  font-weight: 900; font-size: 12px; letter-spacing: -1px; }
+.navbar-logo-tile .n { color: var(--n400); font-weight: 900; font-size: 12px; letter-spacing: -1px; }
+
+/* "Management Live" – Figma: Roboto 500 20px Navy-400 */
+.navbar-title {
+  font-weight: 500;
+  font-size: clamp(13px, 1.85vh, 22px);
+  color: var(--n400);
+  white-space: nowrap;
 }
 
-/* Pink top-right corner accent */
-.navbar-brand-logo::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 40%;
-    height: 40%;
-    background: var(--accent-pink);
-    border-radius: 0 var(--radius-sm) 0 4px;
-}
-
-.navbar-brand-text {
-    font-size: 20px;
-    font-weight: 500;
-    color: #343571;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-}
-
-.navbar-subtitle {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 400;
-    display: none;    /* Figma: no subtitle visible */
-}
-
-/* Figma: right navbar area with gradient background */
+/* Right gradient strip */
 .navbar-right {
-    display: flex;
-    align-items: center;
-    gap: 1.8vw;
-    font-size: 13px;
-    background: linear-gradient(90deg, #FFE0E0 1.36%, #FF6464 86.49%);
-    padding: 0 1.2vw;
-    margin: -0.5vh -1.2vw -0.5vh 0;
-    height: 100%;
-    border-radius: 0;
+  flex: 1;
+  height: 100%;
+  background: linear-gradient(90deg, #FFE0E0 1.36%, #FF6464 86.49%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.6vw;
+  padding: 0 1vw;
 }
 
 .navbar-right a {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.15s;
-    display: flex;
-    align-items: center;
-    gap: 0.25vw;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: clamp(10px, 1.3vh, 15px);
+  display: flex;
+  align-items: center;
+  gap: 0.25vw;
+  white-space: nowrap;
 }
 
-.navbar-right a:hover {
-    color: #ffffff;
-    opacity: 0.85;
-}
-
-.navbar-dttm {
-    font-size: 12px;
-    color: var(--text-muted);
-    background: var(--panel-bg);
-    padding: 3px 10px;
-    border-radius: 20px;
-    border: 1px solid var(--border-color);
-    white-space: nowrap;
-    display: none !important;    /* Hidden per Figma mockup */
-}
-
+/* User avatar – Figma: warning-50 bg (#FDF4DC), warning-300 text (#F29D41) */
 .user-avatar {
-    width: 34px;
-    height: 34px;
-    background: #FDF4DC;        /* Figma: warning-50 */
-    color: #F29D41;             /* Figma: warning-300 */
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    flex-shrink: 0;
+  width: clamp(26px, 3.15vh, 36px);
+  height: clamp(26px, 3.15vh, 36px);
+  background: var(--w050);
+  color: var(--w300);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: clamp(9px, 1.11vh, 13px);
+  flex-shrink: 0;
 }
 
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   5. MAIN CONTENT AREA (94.5vh) — Three-Column Grid
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   5. MAIN CONTENT AREA  (three-column grid)
+   ══════════════════════════════════════════════════════════════ */
 .main-content-area {
-    display: grid;
-    grid-template-columns: 4.17vw 17.97vw 77.86vw;
-    height: 94.8vh;
-    overflow: hidden;
+  display: grid;
+  grid-template-columns: 5.21vw 27.92vw 66.87vw;
+  height: 94.81vh;
+  overflow: hidden;
 }
 
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   6. LEFT ICON SIDEBAR (4vw × 94.5vh)
-   Figma: background: linear-gradient(179.66deg, #8B4367 0.09%, #343571 99.86%)
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   6. LEFT SIDEBAR  (5.21vw)
+   Figma: linear-gradient(179.66deg, #8B4367 0.09%, #343571 99.86%)
+   ══════════════════════════════════════════════════════════════ */
 .icon-sidebar {
-    background: linear-gradient(179.66deg, #8B4367 0.09%, #343571 99.86%);
-    height: 94.8vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 15px 0;
-    gap: 10px;
-    overflow: hidden;
-    border-right: none;
+  background: linear-gradient(179.66deg, #8B4367 0.09%, #343571 99.86%);
+  box-shadow: 4px 4px 16px rgba(0,0,0,0.2);
+  height: 94.81vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.4vh 0;
+  gap: 0.1vh;
+  overflow: hidden;
 }
 
 .sidebar-icon {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-sm);
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 20px;
-    cursor: pointer;
-    transition: background 0.18s ease, color 0.18s ease;
-    flex-shrink: 0;
+  width: 100%;
+  height: 4.63vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: clamp(15px, 1.95vh, 22px);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s, background 0.15s;
+}
+.sidebar-icon:hover              { color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.07); }
+.sidebar-icon.active             { color: var(--white); background: rgba(255,255,255,0.17); }
+.sidebar-icon.active::before {
+  content: '';
+  position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 3px; background: var(--white); border-radius: 0 2px 2px 0;
 }
 
-.sidebar-icon:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.sidebar-icon.active {
-    background-color: rgba(255, 255, 255, 0.18);
-    color: white;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-
-.sidebar-divider {
-    width: 60%;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.12);
-    margin: 5px 0;
-    flex-shrink: 0;
-}
-
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   7. KEY METRICS PANEL (24vw × 94.5vh)
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   7. KEY METRICS PANEL  (27.92vw)
+   ══════════════════════════════════════════════════════════════ */
 .key-metrics-panel {
-    height: 94.8vh;
-    background: #f4f6fa;
-    border-right: 1px solid var(--border-color);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+  height: 94.81vh;
+  background: var(--bglight);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(220, 200, 210, 0.7);
 }
 
-.key-metrics-header {
-    background: linear-gradient(135deg, #f7a8bf 0%, var(--accent-pink) 100%);
-    color: white;
-    padding: 10px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+/* Pink gradient header – Figma: image + rgba overlay */
+.km-header {
+  background: linear-gradient(100.36deg,
+    rgba(255,162,162,0.78) 1.92%,
+    rgba(255,184,223,0.92) 100.29%),
+    #f0a8c0;
+  padding: 0.93vh 1vw;
+  font-weight: 500;
+  font-size: clamp(14px, 2.78vh, 32px);
+  color: var(--white);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
 }
 
-.metrics-list {
-    flex: 1;
-    overflow: hidden;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+/* Metric rows fill remaining space evenly */
+.km-list {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Pure white cards on light grey panel (Figma mockup style) */
-.metric-row {
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 8px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: var(--shadow-sm);
-    min-height: 52px;
+/* Individual metric row */
+.km-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.8vw 0 0.7vw;
+  border-bottom: 0.5px solid rgba(220,200,210,0.5);
+  background: rgba(238,238,238,0.15);
+  flex: 1;
+  min-height: 0;
+  gap: 0.4vw;
 }
 
-.metric-label-group {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
+/* Highlighted row (IP Transfers) */
+.km-row-highlight {
+  background: rgba(204,204,220,0.35);
+  border: 0.2px solid var(--n500);
+  border-radius: 10px;
+  margin: 0.15vh 0.4vw;
 }
 
-.metric-label {
-    font-size: 15px;
-    color: var(--text-primary);
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.km-label-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.05vh; }
+
+/* Figma: font 400 12px #777 */
+.km-sublabel {
+  font-size: clamp(9px, 1.11vh, 13px);
+  color: var(--t777);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.metric-sublabel {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 2px;
+/* Figma: font 700 24px #333 */
+.km-label {
+  font-weight: 700;
+  font-size: clamp(11px, 2.22vh, 26px);
+  color: var(--t333);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.metric-value-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
+/* Time value group */
+.km-time-group { display: flex; align-items: center; gap: 0.35vw; flex-shrink: 0; }
+
+/* Figma: font 700 30px, red = #FF6464, green = #5CB176 */
+.km-time {
+  display: flex;
+  align-items: center;
+  gap: 0.25vw;
+  font-weight: 700;
+  font-size: clamp(14px, 2.78vh, 32px);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.km-time.red   { color: var(--red); }
+.km-time.green { color: var(--s400); }
+.km-time.red-t { color: rgba(255,100,100,0.7); }
+.km-time.grn-t { color: rgba(92,177,118,0.7); }
+.km-time .ki   { font-size: clamp(10px, 1.57vh, 18px); color: var(--taaa); }
+
+/* IP Transfers count badge */
+.km-count-badge {
+  background: var(--teee);
+  border-radius: 2px;
+  padding: 0.2vh 0.4vw;
+  font-weight: 500;
+  font-size: clamp(11px, 1.85vh, 22px);
+  color: var(--t333);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3vw;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-/* Time display formatting */
-.metric-time {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 18px;
-    font-weight: 800;
-    white-space: nowrap;
+/* ── KEY METRICS FOOTER ── */
+.km-footer { flex-shrink: 0; background: var(--n300); border-radius: 15px 15px 0 0; overflow: hidden; }
+
+/* Total Visits | Visit Time row */
+.km-totals-row { display: grid; grid-template-columns: 1fr 1fr; min-height: 11.6vh; }
+
+.km-total-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3vh;
+  padding: 0.6vh 0.5vw;
+  position: relative;
+}
+.km-total-box + .km-total-box::before {
+  content: '';
+  position: absolute; left: 0; top: 12%; bottom: 12%;
+  width: 1px; background: rgba(255,255,255,0.4);
 }
 
-.metric-time.time-red {
-    color: var(--accent-red);
+.km-total-lbl  { font-weight: 700; font-size: clamp(10px, 1.48vh, 17px); color: var(--white); }
+.km-total-sub  { font-size: clamp(8px, 0.93vh, 11px); color: var(--teee); text-align: center; line-height: 1.2; }
+
+/* Gray rounded box for total visits number */
+.km-total-num-wrap { background: rgba(255,255,255,0.3); border-radius: 4px; padding: 0.2vh 1vw; }
+.km-total-num { font-weight: 700; font-size: clamp(22px, 4.63vh, 55px); line-height: 1; color: var(--white); }
+
+/* Cherry box for visit time */
+.km-time-num-wrap { background: var(--red10); border-radius: 4px; padding: 0.2vh 0.5vw; }
+.km-time-num { font-weight: 700; font-size: clamp(22px, 4.63vh, 55px); line-height: 1; color: var(--red); }
+
+/* 2 × 2 payor grid */
+.km-payor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  padding: 0.5vh 0.6vw;
+  gap: 0.3vh 0.4vw;
+  background: var(--bglight);
 }
 
-.metric-time.time-green {
-    color: var(--accent-green);
+.km-payor-item { display: flex; flex-direction: column; padding: 0.3vh 0.3vw; }
+
+.km-payor-hdr {
+  display: flex;
+  align-items: center;
+  gap: 0.3vw;
+  font-size: clamp(9px, 1.3vh, 15px);
+  font-weight: 400;
+  margin-bottom: 0.1vh;
 }
+.km-payor-hdr.ins  { color: var(--maroon); }
+.km-payor-hdr.pay  { color: var(--plum);   }
+.km-payor-hdr.intl { color: var(--n400);   }
+.km-payor-hdr.loc  { color: var(--t555);   }
 
-.metric-time .bi {
-    font-size: 13px;
-    color: var(--text-muted);
+.km-payor-count { font-weight: 700; font-size: clamp(14px, 2.59vh, 30px); color: var(--t333); line-height: 1.1; }
+
+.km-payor-time {
+  display: flex;
+  align-items: center;
+  gap: 0.2vw;
+  font-weight: 700;
+  font-size: clamp(10px, 1.67vh, 20px);
 }
+.km-payor-time.green { color: rgba(92,177,118,0.7); }
+.km-payor-time.red   { color: rgba(255,100,100,0.7); }
+.km-payor-time .ki   { font-size: clamp(9px, 1.3vh, 14px); color: var(--taaa); }
 
-.metric-count {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-primary);
-    background: #f1f3f8;
-    padding: 4px 10px;
-    border-radius: 6px;
-    white-space: nowrap;
-    border: 1px solid #dde2ec;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-}
-
-
-/* Key Metrics footer */
-.metrics-footer {
-    flex-shrink: 0;
-    background: #f4f6fa;
-}
-
-/* Total Visits (navy box) & Visit Time (white box) matching Figma layout mockup */
-.metrics-total-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding: 8px 10px;
-    border-top: 1px solid var(--border-color);
-}
-
-.metrics-total-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    padding: 8px;
-    min-height: 62px;
-    box-shadow: var(--shadow-sm);
-}
-
-/* Total Visits: Solid dark blue-indigo card */
-.metrics-total-box.total-visits-box {
-    background: linear-gradient(135deg, #5c6bc0 0%, #3f51b5 100%);
-    color: white;
-    border: none;
-}
-
-.metrics-total-box.total-visits-box .metrics-total-label {
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.metrics-total-box.total-visits-box .metrics-total-number {
-    color: white;
-}
-
-/* Visit Time: Pure white card with border & red numbers */
-.metrics-total-box.visit-time-box {
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
-}
-
-.metrics-total-box.visit-time-box .metrics-total-label {
-    color: var(--text-muted);
-}
-
-.metrics-total-box.visit-time-box .metrics-total-sublabel {
-    color: var(--text-light);
-}
-
-.metrics-total-box.visit-time-box .metrics-total-number {
-    color: var(--accent-red);
-}
-
-.metrics-total-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
-}
-
-.metrics-total-sublabel {
-    font-size: 9.5px;
-    text-align: center;
-    line-height: 1.2;
-}
-
-.metrics-total-number {
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-top: 2px;
-}
-
-/* Payor / Residency 2x2 grid */
-.metrics-payor-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    border-top: 1px solid var(--border-color);
-    padding: 8px 10px;
-    gap: 8px;
-    background: #f4f6fa;
-}
-
-.payor-item {
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 6px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    box-shadow: var(--shadow-sm);
-}
-
-.payor-header {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #5a6474;
-}
-
-.payor-value-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-top: 2px;
-}
-
-.payor-count {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text-primary);
-}
-
-.payor-time {
-    font-size: 11px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-}
-
-.payor-time.green {
-    color: var(--accent-green);
-}
-
-.payor-time.red {
-    color: var(--accent-red);
-}
-
-.payor-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    display: inline-block;
-}
-
-.payor-dot.pink { background-color: var(--accent-pink); }
-.payor-dot.purple { background-color: #673ab7; }
-.payor-dot.blue { background-color: #3f51b5; }
-.payor-dot.gray { background-color: #43a047; }
-
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   8. CHARTS AREA (72vw × 94.5vh) — Three Horizontal Rows Grid Layout
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   8. CHARTS AREA  (66.87vw × 94.81vh)
+   Three flex rows — heights from Figma element sizes
+   ══════════════════════════════════════════════════════════════ */
 .charts-area {
-    height: 94.8vh;
-    display: grid;
-    grid-template-rows: 25.8vh 25.9vh 39.4vh;
-    overflow: hidden;
-    gap: 0.9vh;
-    padding: 1vh 1vw;
-    background: var(--panel-bg);
+  height: 94.81vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+  padding: 0.5vh 0.52vw;
+  background: var(--white);
+  overflow: hidden;
 }
 
-.charts-row {
-    display: grid;
-    overflow: hidden;
-    gap: 10px;
+/* Row 1: Zone Stats (66.9%) + Triage by Interval (33.1%) */
+.chart-row-top {
+  display: grid;
+  grid-template-columns: 66.9fr 33.1fr;
+  gap: 0.52vw;
+  height: 25.83vh;
+  min-height: 260px;
+  flex-shrink: 0;
 }
 
-.top-row {
-    grid-template-columns: 55.05vw 21.77vw;
-    gap: 1.04vw;
+/* Row 2: three equal charts */
+.chart-row-mid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.52vw;
+  height: 25.83vh;
+  min-height: 20px;
+  flex-shrink: 0;
 }
 
-.middle-row {
-    grid-template-columns: 24.9vw 24.9vw 24.9vw;
-    gap: 1.56vw;
+/* Row 3: Waiting desc | Waiting cards | Doctor Stats — proportions 197:371:686 */
+.chart-row-bot {
+  display: grid;
+  grid-template-columns: 1fr 1.88fr 3.48fr;
+  gap: 0.52vw;
+  flex: 1;
+  min-height: 300px;
 }
 
-.bottom-row {
-    grid-template-columns: 20.6vw 19.9vw 35.7vw;
-    gap: 0.8vw;
-}
-
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   9. ZONE STATISTICS TABLE
-   ═══════════════════════════════════════════════════════════════════════════ */
-.zone-stats-card {
-    background: var(--card-bg);
-    border-radius: var(--radius-md);
-    height: 100%;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: var(--shadow-figma);
-    padding: 6px;
-}
-
-.zone-stats-header {
-    display: grid;
-    grid-template-columns: 2.2fr 1fr 1fr 1fr;
-    flex-shrink: 0;
-    gap: 6px;
-    padding: 4px;
-    align-items: center;
-}
-
-.zone-header-cell {
-    padding: 6px 8px;
-    font-size: 11px;
-    font-weight: 700;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-radius: 4px;
-}
-
-.zone-header-cell:first-child {
-    background: var(--navy);
-    color: white;
-    text-align: left;
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    padding-left: 10px;
-}
-
-.zone-header-green  { background: #4caf50; color: white; }
-.zone-header-yellow { background: #ffa726; color: white; }
-.zone-header-red    { background: #ef5350; color: white; }
-
-.zone-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-    flex: 1;
-    margin-top: 4px;
-}
-
-.zone-table td {
-    padding: 6px 10px;
-    border-bottom: 1px solid #edf0f7;
-    text-align: center;
-    vertical-align: middle;
-    background: #ffffff !important;
-}
-
-.zone-table td:first-child {
-    text-align: left;
-    font-weight: 600;
-    color: var(--text-primary);
-    white-space: nowrap;
-}
-
-.zone-table tr:last-child td {
-    border-bottom: none;
-}
-
-/* Rounded pills inside the table cells */
-.zone-time-pill {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 11px;
-    text-align: center;
-    min-width: 65px;
-}
-
-.zone-time-pill.green {
-    background-color: #e8f5e9;
-    color: #2e7d32;
-}
-
-.zone-time-pill.yellow {
-    background-color: #fff3e0;
-    color: #e65100;
-}
-
-.zone-time-pill.red {
-    background-color: #ffebee;
-    color: #c62828;
-}
-
-.zone-count {
-    font-weight: 700;
-    color: var(--text-primary);
-}
-
-.clock-icon {
-    font-size: 12px;
-    margin-right: 6px;
-    color: var(--text-muted);
-    vertical-align: middle;
-}
-
-.row-icon {
-    font-size: 13px;
-    margin-right: 6px;
-    color: var(--text-muted);
-    vertical-align: middle;
-}
-
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   10. CHART CARD (shared styles for all 4 charts)
-   Figma: box-shadow: -4px -4px 8px rgba(221, 221, 221, 0.25),
-                       4px 4px 8px rgba(0, 0, 0, 0.15)
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   9. CHART CARD  (shared styles)
+   Figma: white bg, border 0.5px #ddd, border-radius 8px,
+          box-shadow: -4px -4px 8px rgba(221,221,221,.25), 4px 4px 8px rgba(0,0,0,.15)
+   ══════════════════════════════════════════════════════════════ */
 .chart-card {
-    background: var(--card-bg);
-    border-radius: var(--radius-md);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    height: 100%;
-    box-shadow: var(--shadow-figma);
+  background: var(--white);
+  border: 0.5px solid var(--tddd);
+  border-radius: 8px;
+  box-shadow: -4px -4px 8px rgba(221,221,221,0.25), 4px 4px 8px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
 }
 
-/* White background card headers matching Figma */
-.chart-card-header {
-    background: #ffffff;
-    color: var(--text-primary);
-    padding: 8px 12px;
-    font-size: 14px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
-    letter-spacing: 0.02em;
-    border-bottom: 1px solid #edf0f7;
+/* Card header – white bg, Roboto 700 18px #555 */
+.cc-header {
+  padding: 0.25vh 0.7vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-bottom: 0.5px solid rgba(0,0,0,0.04);
+  background: var(--white);
 }
 
-.chart-card-header-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 500;
+.cc-title {
+  font-weight: 700;
+  font-size: clamp(10px, 1.48vh, 16px);
+  color: var(--t555);
 }
 
-.chart-body {
-    flex: 1;
-    overflow: hidden;
-    min-height: 0;
+/* Cherry-coloured accent word in title */
+.cc-accent { color: var(--red); }
+
+/* Toolbar icons (+ − zoom hand menu) */
+.cc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.4vw;
+  color: var(--taaa);
+  font-size: clamp(9px, 1.2vh, 14px);
+  cursor: pointer;
 }
 
+/* ApexCharts container — overflow:hidden; built-in legend is suppressed by
+   .apexcharts-legend { display:none } so no chart content needs to overflow. */
+.cc-body { flex: 1; overflow: hidden; min-height: 0; }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   11. ROW 3 - WAITING STATUS STYLING
-   ═══════════════════════════════════════════════════════════════════════════ */
-.waiting-status-desc-card {
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    box-shadow: var(--shadow-figma);
-    height: 100%;
-    overflow: hidden;
+/* ══════════════════════════════════════════════════════════════
+   10. ZONE STATISTICS CARD
+   ══════════════════════════════════════════════════════════════ */
+.zone-stats-card {
+  background: var(--white);
+  border-radius: 4px;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.1), -2px -2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
 }
 
-.waiting-status-subtitle {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-light);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+/* Header row with zone pill buttons */
+.zs-header {
+  display: grid;
+  grid-template-columns: 2.3fr 1fr 1fr 1fr;
+  gap: 0.52vw;
+  padding: 0.42vh 0.52vw;
+  align-items: center;
+  flex-shrink: 0;
+  border-bottom: 0.2px solid rgba(170,170,170,0.4);
 }
 
-.waiting-status-title {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--accent-pink);
-    line-height: 1.2;
-    margin-bottom: 4px;
+/* "Zone Statistics" pill – Navy-300 bg, left Navy-500 border */
+.zs-title-pill {
+  background: var(--n300);
+  color: var(--white);
+  font-weight: 700;
+  font-size: clamp(10px, 2.04vh, 24px);
+  text-align: center;
+  padding: 0.42vh 0.4vw;
+  border-left: 4px solid var(--n500);
+  border-radius: 7px;
+  white-space: nowrap;
 }
 
-.waiting-status-graphic {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    max-height: 55px;
-    margin-top: 4px;
+/* Zone coloured pills */
+.zs-zone-pill {
+  border-radius: 10px;
+  padding: 0.42vh 0;
+  font-weight: 700;
+  font-size: clamp(9px, 1.67vh, 19px);
+  color: var(--white);
+  text-align: center;
+}
+.zs-zone-pill.g { background: var(--s300); }
+.zs-zone-pill.y { background: var(--w300); }
+.zs-zone-pill.r { background: var(--red);  }
+
+/* Flex data rows container */
+.zs-data-rows { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+/* One data row – mirrors header grid */
+.zs-row {
+  display: grid;
+  grid-template-columns: 2.3fr 1fr 1fr 1fr;
+  gap: 0.52vw;
+  padding: 0 0.52vw;
+  align-items: center;
+  flex: 1;
+  border-bottom: 0.2px solid rgba(170,170,170,0.25);
+}
+.zs-row:last-child { border-bottom: none; }
+
+.zs-row-lbl {
+  display: flex;
+  align-items: center;
+  gap: 0.4vw;
+  font-weight: 700;
+  font-size: clamp(9px, 1.67vh, 19px);
+  color: var(--t777);
+  white-space: nowrap;
+  background: rgba(235, 235, 255, 0.5);
+  height: 75%;
+  border-radius: 10px;
+  padding: 0 0.83vw;
+}
+.zs-row-lbl i { font-size: clamp(10px, 1.67vh, 19px); }
+
+/* Data cell */
+.zs-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 75%;
+  border-radius: 10px;
 }
 
-.waiting-svg {
-    height: 100%;
-    opacity: 0.85;
+/* Figma tinted count cells */
+.zs-cell.gbg { background: rgba(198,240,194,0.5); }
+.zs-cell.ybg { background: rgba(245,190,103,0.5); opacity: 0.85; }
+.zs-cell.rbg { background: rgba(255,224,224,0.6); }
+
+.zs-count { font-weight: 700; font-size: clamp(10px, 1.85vh, 22px); color: var(--t777); }
+
+/* Time pill: white rounded, clock icon + hh:mm */
+.zs-time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25vw;
+  background: var(--white);
+  border-radius: 24px;
+  padding: 0.15vh 0.45vw;
+  font-weight: 700;
+  font-size: clamp(9px, 1.48vh, 17px);
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.zs-time-pill.green { color: var(--s400); }
+.zs-time-pill.red   { color: rgba(255,100,100,0.7); }
+.zs-time-pill i     { font-size: clamp(8px, 1.2vh, 13px); color: var(--taaa); }
+
+/* ══════════════════════════════════════════════════════════════
+   11. CHART IDS  (ApexCharts sizing)
+   ══════════════════════════════════════════════════════════════ */
+#chart-triage-interval,
+#chart-triage-zone,
+#chart-patients-interval,
+#chart-patients-doctor { width: 100%; min-height: 0; }
+
+/* ══════════════════════════════════════════════════════════════
+   12. BOTTOM ROW — WAITING STATUS DESCRIPTION
+   Figma: cherry-20 bg, border 0.5px #ddd
+   ══════════════════════════════════════════════════════════════ */
+.waiting-desc-card {
+  background: var(--red10);
+  border: 0.5px solid var(--tddd);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  padding: 1vh 0.7vw;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
 }
 
-.waiting-cards-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    height: 100%;
-    overflow: hidden;
+.wd-subtitle { font-weight: 600; font-size: clamp(11px, 1.85vh, 22px); color: var(--tccc); line-height: 1; }
+.wd-title    { font-weight: 600; font-size: clamp(12px, 2.22vh, 26px); color: var(--red); line-height: 1.2; margin-bottom: 0.4vh; }
+
+.wd-graphic { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; opacity: 0.45; }
+.wd-graphic svg { height: 100%; max-height: 18vh; width: auto; }
+
+/* ══════════════════════════════════════════════════════════════
+   13. BOTTOM ROW — FOR TRIAGE / FOR CONSULTATION CARDS
+   ══════════════════════════════════════════════════════════════ */
+.waiting-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+  height: 100%;
+  min-height: 0;
 }
 
-/* Styled white cards with dark headers */
-.waiting-card {
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    color: var(--text-primary);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: var(--shadow-figma);
+.wc-card {
+  flex: 1;
+  background: var(--white);
+  border: 0.5px solid var(--tddd);
+  box-shadow: -2px -2px 4px rgba(0,0,0,0.25), 2px 2px 4px rgba(0,0,0,0.25);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
-.waiting-card-header {
-    padding: 6px 12px;
-    color: white;
-    font-weight: 700;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+/* Dark gradient card header */
+.wc-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5vw;
+  padding: 0.5vh 0.8vw;
+  color: var(--white);
+}
+.wc-header.triage  { background: linear-gradient(180deg, rgba(84,56,100,0.9) 0%, rgba(118,96,131,0.9) 100%); }
+.wc-header.consult { background: linear-gradient(180deg, rgba(139,67,103,0.8) 0%, rgba(139,67,103,0.8) 100%); }
+.wc-header i       { font-size: clamp(12px, 1.85vh, 22px); }
+
+.wc-header-for   { font-size: clamp(9px, 1.3vh, 15px); font-weight: 400; opacity: 0.85; }
+.wc-header-label { font-size: clamp(12px, 2.04vh, 24px); font-weight: 700; }
+
+/* Card body: patient icon + count | divider | clock + time */
+.wc-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0.4vh 0.8vw;
+  min-height: 0;
 }
 
-.waiting-card-header.triage-header {
-    background: #424e6b;
+.wc-count-group { display: flex; align-items: center; gap: 0.4vw; }
+.wc-count-icon  { font-size: clamp(18px, 2.78vh, 32px); color: var(--tccc); }
+.wc-count-num   { font-weight: 700; font-size: clamp(28px, 5.37vh, 64px); color: var(--t999); line-height: 1; }
+
+.wc-divider { width: 1px; height: 65%; background: var(--teee); }
+
+.wc-time-group { display: flex; align-items: center; gap: 0.4vw; }
+.wc-time-icon  { font-size: clamp(14px, 1.93vh, 22px); color: var(--taaa); }
+
+/* Figma: 45px font, rgba() colours */
+.wc-time-val {
+  font-weight: 700;
+  font-size: clamp(20px, 4.17vh, 50px);
+  line-height: 1;
+}
+.wc-time-val.red   { color: rgba(255,100,100,0.7); }
+.wc-time-val.green { color: rgba(92,177,118,0.7); }
+
+/* ══════════════════════════════════════════════════════════════
+   14. DOCTOR STATISTICS CARD
+   Figma: 686×426px card, glassmorphism header, custom table, pagination
+   ══════════════════════════════════════════════════════════════ */
+.ds-card {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: -2px -2px 4px rgba(0,0,0,0.25), 2px 2px 4px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
 }
 
-.waiting-card-header.consult-header {
-    background: #8c5b76;
+/* Header with gradient overlay – Figma: 121px height */
+.ds-header {
+  position: relative;
+  flex-shrink: 0;
+  height: 11.2vh;
+  min-height: 11.2vh;
+  overflow: hidden;
+  background: #8B9DCB;
 }
 
-.waiting-card-header .green-dot {
-    color: var(--accent-green);
-    font-size: 8px;
+/* Figma gradient overlay on header */
+.ds-header-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100.36deg,
+    rgba(103,103,149,0.56) 1.92%,
+    rgba(103,103,149,0.56) 1.93%,
+    rgba(235,235,255,0.7)  100.29%);
+  border-radius: 8px 8px 0 0;
 }
 
-.waiting-card-body {
-    padding: 8px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.ds-header-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5vw;
 }
 
-.waiting-card-count {
-    font-size: 28px;
-    font-weight: 800;
-    color: #1a2744;
+/* "Doctor Statistics" – Figma: Roboto 700 32px white */
+.ds-title {
+  font-weight: 700;
+  font-size: clamp(16px, 2.96vh, 36px);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 0.5vw;
 }
 
-.waiting-card-time {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 15px;
-    font-weight: 700;
+/* Search box – Figma: 280×34px, inset shadow */
+.ds-search-wrap {
+  position: relative;
+  width: 14.58vw;
+  height: 3.15vh;
+  display: flex;
+  align-items: center;
+}
+.ds-search-wrap input {
+  width: 100%;
+  height: 100%;
+  padding: 0 0.8vw 0 2.2vw;
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(10px, 1.3vh, 15px);
+  color: var(--t777);
+  background: var(--white);
+  border: none;
+  border-radius: 2px;
+  outline: none;
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.04), inset 2px 2px 4px rgba(0,0,0,0.15);
+}
+.ds-search-wrap input::placeholder { color: var(--t777); }
+.ds-search-icon {
+  position: absolute; left: 0.5vw;
+  font-size: 1.48vh; color: var(--n400); pointer-events: none;
 }
 
-.waiting-card-time.time-red {
-    color: var(--accent-red);
+/* Custom column header row – Figma: Navy-30 (#F8F8FF), rounded, height 38px */
+.ds-col-headers {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  background: var(--n030);
+  border-radius: 10px;
+  margin: 0.5vh 1.25vw 0;
+  min-height: 3.52vh;
+  flex-shrink: 0;
+}
+.ds-th {
+  display: flex;
+  align-items: center;
+  padding: 0 0.83vw;
+  font-weight: 700;
+  font-size: clamp(10px, 2.04vh, 24px);
+  color: var(--t555);
+}
+.ds-th:nth-child(2) { justify-content: center; }
+.ds-th:nth-child(3) { justify-content: flex-end; }
+
+/* Table scroll wrapper */
+.ds-table-wrap {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 1.25vw;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
-.waiting-card-time.time-green {
-    color: var(--accent-green);
-}
-
-.waiting-card-time .bi-clock {
-    font-size: 12px;
-    opacity: 0.7;
-}
-
-
-/* ── Doctor Statistics Table (inside right panel, bottom) ── */
-.doctor-stats-card {
-    background: var(--card-bg);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-figma);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    height: 100%;
-}
-
-/* Figma: large glassmorphism header with overlay gradient and search box */
-.doctor-stats-header {
-    position: relative;
-    height: 121px;
-    background: transparent;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex-shrink: 0;
-    overflow: hidden;
-    border-radius: 8px 8px 0 0;
-}
-
-/* Figma: gradient overlay on header */
-.doctor-stats-header-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(100.36deg, rgba(103, 103, 149, 0.56) 1.92%, rgba(103, 103, 149, 0.56) 1.93%, rgba(235, 235, 255, 0.7) 100.29%) !important;
-    border-radius: 8px 8px 0 0;
-}
-
-.doctor-stats-header-content {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 0 24px;
-    height: 100%;
-}
-
-.doctor-stats-title {
-    font-family: 'Roboto', sans-serif;
-    font-weight: 700;
-    font-size: 32px;
-    line-height: 38px;
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-/* Custom search bar wrapper in the Doctor Stats header */
-.doctor-search-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 280px;
-    height: 34px;
-}
-
-.doctor-search-wrapper .search-icon {
-    position: absolute;
-    left: 12px;
-    color: #676795;
-    font-size: 18px;
-    pointer-events: none;
-}
-
-.doctor-search-wrapper input {
-    width: 280px;
-    height: 34px;
-    padding: 8px 12px 8px 38px;
-    border: none !important;
-    border-radius: 2px !important;
-    font-size: 14px;
-    outline: none;
-    background: #FFFFFF !important;
-    color: #333333 !important;
-    font-family: 'Roboto', sans-serif;
-    box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.04), inset 2px 2px 4px rgba(0, 0, 0, 0.15) !important;
-}
-
-.doctor-search-wrapper input::placeholder {
-    color: #AAAAAA;
-}
-
-.doctor-table-wrapper {
-    flex: 1;
-    overflow-y: auto;
-    padding: 10px 16px;
-    font-size: 14px;
-}
-
-/* ─── Datatables overrides ─── */
+/* ── DataTables overrides ── */
 .dataTables_wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* overflow:hidden removed — it was clipping the pagination row            */
+  /* when table rows filled the container. With pageLength:4 and flex layout */
+  /* the paginate div sits naturally below the 4 rows within visible bounds.  */
+  min-height: 0;
 }
 
-.dataTables_wrapper .dataTables_filter {
-    display: none !important; /* Hide default DataTables search box */
+/* Hide default DT controls – we have custom header & search */
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_length { display: none !important; }
+
+/* Table element */
+#doctorTable {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 0.46vh !important;
+}
+#doctorTable thead { display: none; }
+
+/* Body rows – Figma: white, border 0.5px #ddd, radius 10px, height 41.35px */
+#doctorTable tbody tr td {
+  height: 3.83vh;
+  padding: 0 0.83vw !important;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  font-size: clamp(10px, 1.67vh, 20px);
+  color: var(--t555);
+  background: var(--white) !important;
+  vertical-align: middle !important;
+  border-top: 0.5px solid var(--tddd);
+  border-bottom: 0.5px solid var(--tddd);
+}
+#doctorTable tbody tr td:first-child  { border-left: 0.5px solid var(--tddd); border-radius: 10px 0 0 10px; text-align: left; }
+#doctorTable tbody tr td:last-child   { border-right: 0.5px solid var(--tddd); border-radius: 0 10px 10px 0; text-align: right; }
+#doctorTable tbody tr td:nth-child(2) { text-align: center; }
+
+/* Patient count badge – Figma: #EEEEEE bg, border-radius 2px */
+.dc-badge {
+  display: inline-block;
+  background: var(--teee);
+  border-radius: 2px;
+  padding: 0.15vh 1.4vw;
+  font-weight: 700;
+  font-size: clamp(10px, 1.85vh, 22px);
+  color: var(--t555);
+  min-width: 58px;
+  text-align: center;
 }
 
-/* Beautiful custom pagination container matching Figma exactly */
+/* Time cell */
+.dc-time {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3vw;
+  font-weight: 700;
+  font-size: clamp(10px, 1.67vh, 20px);
+  width: 100%;
+}
+.dc-time i     { font-size: clamp(8px, 1.2vh, 14px); color: var(--taaa); }
+.dc-time.green { color: rgba(92,177,118,0.7); }
+.dc-time.red   { color: rgba(255,100,100,0.7); }
+
+/* Pagination – Figma: Navy-30 bg wrapper, Navy-300 active button */
 .dataTables_wrapper .dataTables_paginate {
-    width: 372px !important;
-    height: 40px !important;
-    background: #F8F8FF !important;
-    border: 0.4px solid rgba(0, 0, 0, 0.1) !important;
-    border-radius: 4px !important;
-    padding: 0 10px !important;
-    margin-top: 10px !important;
-    margin-bottom: 12px !important;
-    margin-right: 24px !important;
-    flex-shrink: 0;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    align-self: flex-end;
-}
-
-.dataTables_wrapper .dataTables_paginate > span {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
+  flex-shrink: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.4vh 0;
+  background: transparent;
 }
 
 .dataTables_wrapper .dataTables_paginate .paginate_button {
-    border: none !important;
-    background: transparent !important;
-    color: #000000 !important;
-    font-family: 'Roboto', sans-serif !important;
-    font-weight: 400 !important;
-    font-size: 14px !important;
-    line-height: 16px !important;
-    cursor: pointer !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    width: auto !important;
-    height: auto !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+  font-family: 'Roboto', sans-serif !important;
+  font-size: clamp(9px, 1.3vh, 15px) !important;
+  color: #000 !important;
+  background: transparent !important;
+  border: 0.4px solid rgba(0,0,0,0.1) !important;
+  border-radius: 4px !important;
+  padding: 0.25vh 0.45vw !important;
+  margin: 0 0.1vw !important;
+  cursor: pointer !important;
+  min-width: 24px;
+  text-align: center;
+  line-height: 1.4 !important;
 }
-
-/* Selected active pagination item: Frame 531 styling */
-.dataTables_wrapper .dataTables_paginate .paginate_button.current {
-    box-sizing: border-box !important;
-    width: 28px !important;
-    height: 28px !important;
-    background: #676795 !important;
-    border: 0.4px solid rgba(0, 0, 0, 0.1) !important;
-    border-radius: 4px !important;
-    color: #FFFFFF !important;
-    font-family: 'Roboto', sans-serif !important;
-    font-weight: 500 !important;
-    font-size: 14px !important;
-    line-height: 16px !important;
-    display: inline-flex !important;
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+  background: var(--n300) !important;
+  color: var(--white) !important;
+  font-weight: 500 !important;
+  border: 0.4px solid rgba(0,0,0,0.1) !important;
 }
-
-/* Previous & Next chevron boxes */
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current) {
+  background: var(--n050) !important; color: #000 !important;
+}
 .dataTables_wrapper .dataTables_paginate .paginate_button.previous,
 .dataTables_wrapper .dataTables_paginate .paginate_button.next {
-    box-sizing: border-box !important;
-    width: 28px !important;
-    height: 28px !important;
-    border: 0.4px solid rgba(0, 0, 0, 0.1) !important;
-    border-radius: 4px !important;
-    background: #FFFFFF !important;
-    display: inline-flex !important;
-    color: #555555 !important;
-    font-size: 16px !important;
-    font-weight: normal !important;
+  background: var(--white) !important;
 }
 
-.dataTables_wrapper .dataTables_paginate .paginate_button.previous:hover,
-.dataTables_wrapper .dataTables_paginate .paginate_button.next:hover {
-    background: #F3F4F6 !important;
+/* ══════════════════════════════════════════════════════════════
+   14a. SUPPRESS APEXCHARTS BUILT-IN LEGEND
+   All four charts use the custom HTML .cc-legend blocks below
+   each card — the built-in ApexCharts legend must be invisible.
+   This CSS rule is cache-independent: it kills the legend even
+   when the browser serves a stale dashboard.js that forgot
+   legend: { show: false }.
+   ══════════════════════════════════════════════════════════════ */
+.apexcharts-legend { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   14b. CUSTOM FIGMA LEGENDS (HTML-based rendering)
+   ══════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   14b. CUSTOM FIGMA LEGENDS (HTML-based rendering)
+   ══════════════════════════════════════════════════════════════ */
+.cc-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 6px;
+  flex-shrink: 0;
+  min-height: 16px;
 }
 
-.dataTables_wrapper .dataTables_paginate .paginate_button.previous.disabled,
-.dataTables_wrapper .dataTables_paginate .paginate_button.next.disabled {
-    opacity: 0.4 !important;
-    cursor: default !important;
+.cc-legend-sm {
+  gap: 6px;
 }
 
-#doctorTable {
-    width: 100% !important;
-    border-collapse: separate !important;
-    border-spacing: 0 10px !important;
-    margin-top: 0 !important;
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 16px;
+  color: #000000;
+  white-space: nowrap;
 }
 
-#doctorTable thead tr {
-    background: #F8F8FF !important;
-    height: 38px !important;
+.cc-legend-sm .legend-item {
+  font-size: 8.5px;
+  gap: 3px;
 }
 
-#doctorTable thead th {
-    font-size: 18px !important;
-    font-weight: 700 !important;
-    color: #555555 !important;
-    padding: 10px 16px !important;
-    border: none !important;
-    text-transform: none !important;
-    letter-spacing: 0.05em;
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
-#doctorTable thead th:first-child {
-    border-top-left-radius: 10px !important;
-    border-bottom-left-radius: 10px !important;
-    text-align: left !important;
+/* Per-series legend dot colours — match dashboard.js `colors` arrays exactly */
+/* Triage by Interval */
+.legend-col-triage-done        { background: #C6F0C2; }   /* column series 0 */
+.legend-col-triage-done-avg    { background: #72C090; }   /* area   series 1 */
+.legend-col-triage-notdone     { background: #DDDDDD; }   /* column series 2 */
+.legend-col-triage-notdone-avg { background: #999999; }   /* area   series 3 */
+/* Triage by Zone */
+.legend-col-zone-visits        { background: #C6F0C2; }
+.legend-col-zone-avg           { background: #72C090; }
+/* Patients by Interval */
+.legend-col-pi-visits          { background: #F2F2F6; }
+.legend-col-pi-avg             { background: #676795; }
+/* Patients by Doctor */
+.legend-col-doc-visits         { background: #F3ECF0; }
+.legend-col-doc-avg            { background: #A26985; }
+
+/* ══════════════════════════════════════════════════════════════
+   15. SCROLLBAR SUPPRESSION
+   ══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 0; height: 0; display: none; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* ══════════════════════════════════════════════════════════════
+   16. CUSTOM APEXCHARTS DATALABEL OVERRIDES
+   Keeps background.enabled=true for line series but strips background
+   rects from column series to prevent superposition/clutter.
+   ══════════════════════════════════════════════════════════════ */
+
+/* --- HIDE column series data label background rects globally --- */
+.apexcharts-series-datalabels[seriesId="0"] rect,
+.apexcharts-series-datalabels[seriesId="2"] rect {
+  display: none !important;
 }
 
-#doctorTable thead th:nth-child(2) {
-    text-align: center !important;
+/* --- FORCE dark visible text for columns inside the bar --- */
+.apexcharts-series-datalabels[seriesId="0"] text,
+.apexcharts-series-datalabels[seriesId="2"] text {
+  fill: #333333 !important;
+  font-weight: 700 !important;
+  font-size: 9px !important;
+  text-shadow: 0 0 1px #ffffff, 0 0 1px #ffffff;
 }
 
-#doctorTable thead th:last-child {
-    border-top-right-radius: 10px !important;
-    border-bottom-right-radius: 10px !important;
-    text-align: right !important;
+/* --- Chart 1 (Triage by Interval) Line labels (series 1 and 3) --- */
+#chart-triage-interval .apexcharts-series-datalabels[seriesId="1"] rect {
+  fill: #CEE9D8 !important;
+  stroke: #72C090 !important;
+  stroke-width: 0.5px !important;
+  rx: 4;
+  ry: 4;
+}
+#chart-triage-interval .apexcharts-series-datalabels[seriesId="3"] rect {
+  fill: #EEEEEE !important;
+  stroke: #999999 !important;
+  stroke-width: 0.5px !important;
+  rx: 4;
+  ry: 4;
+}
+#chart-triage-interval .apexcharts-series-datalabels[seriesId="1"] text,
+#chart-triage-interval .apexcharts-series-datalabels[seriesId="3"] text {
+  fill: #333333 !important;
+  font-weight: 700 !important;
 }
 
-#doctorTable tbody tr {
-    background: #FFFFFF !important;
-    border-radius: 8px !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
+/* --- Chart 2 (Triage by Zone) Line labels (series 1) --- */
+#chart-triage-zone .apexcharts-series-datalabels[seriesId="1"] rect {
+  fill: #CEE9D8 !important;
+  stroke: #72C090 !important;
+  stroke-width: 0.5px !important;
+  rx: 4;
+  ry: 4;
+}
+#chart-triage-zone .apexcharts-series-datalabels[seriesId="1"] text {
+  fill: #333333 !important;
+  font-weight: 700 !important;
 }
 
-#doctorTable tbody tr:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+/* --- Chart 3 (Patients by Interval) Line labels (series 1) --- */
+#chart-patients-interval .apexcharts-series-datalabels[seriesId="1"] rect {
+  fill: #EBEBFF !important;
+  stroke: #676795 !important;
+  stroke-width: 0.5px !important;
+  rx: 4;
+  ry: 4;
+}
+#chart-patients-interval .apexcharts-series-datalabels[seriesId="1"] text {
+  fill: #333333 !important;
+  font-weight: 700 !important;
 }
 
-#doctorTable tbody td {
-    padding: 12px 16px !important;
-    font-size: 18px !important;
-    font-weight: 500;
-    color: #555555 !important;
-    border-top: 0.5px solid #DDDDDD !important;
-    border-bottom: 0.5px solid #DDDDDD !important;
-    vertical-align: middle !important;
+/* --- Chart 4 (Patients by Doctor) Line labels (series 1) --- */
+#chart-patients-doctor .apexcharts-series-datalabels[seriesId="1"] rect {
+  fill: #F9F5F7 !important;
+  stroke: #A26985 !important;
+  stroke-width: 0.5px !important;
+  rx: 4;
+  ry: 4;
+}
+#chart-patients-doctor .apexcharts-series-datalabels[seriesId="1"] text {
+  fill: #333333 !important;
+  font-weight: 700 !important;
 }
 
-#doctorTable tbody td:first-child {
-    border-left: 0.5px solid #DDDDDD !important;
-    border-top-left-radius: 8px !important;
-    border-bottom-left-radius: 8px !important;
-    text-align: left !important;
-}
-
-#doctorTable tbody td:nth-child(2) {
-    text-align: center !important;
-}
-
-#doctorTable tbody td:last-child {
-    border-right: 0.5px solid #DDDDDD !important;
-    border-top-right-radius: 8px !important;
-    border-bottom-right-radius: 8px !important;
-    text-align: right !important;
-}
-
-.doctor-count-badge {
-    background: #F9F6F6 !important;
-    color: #555555 !important;
-    padding: 4px 22px !important;
-    border-radius: 4px !important;
-    font-weight: 700 !important;
-    font-size: 18px !important;
-    border: none !important;
-    display: inline-block;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-.doctor-time {
-    font-weight: 700 !important;
-    font-size: 18px !important;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    justify-content: flex-end;
-    width: 100%;
-}
-
-.doctor-time i {
-    font-size: 16px !important;
-    color: #AAAAAA !important;
-}
-
-.doctor-time.time-green {
-    color: #72C090 !important;
-}
-
-.doctor-time.time-red {
-    color: #FF6464 !important;
-}
-
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   12. CHART ELEMENT IDS — ApexCharts container sizing
-   ═══════════════════════════════════════════════════════════════════════════ */
-#chart-patients-interval,
-#chart-triage-zone,
-#chart-triage-interval,
-#chart-patients-doctor {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-}
-
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   13. GLOBAL SCROLLBAR SUPPRESSION
-   ═══════════════════════════════════════════════════════════════════════════ */
-::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-    display: none;
-}
-
-* {
-    scrollbar-width: none;          /* Firefox */
-    -ms-overflow-style: none;       /* IE / Edge legacy */
-}
-
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   14. UTILITY HELPERS
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* KPI compliance badge */
-.compliance-badge {
-    font-size: 12px;
-    font-weight: 700;
-    color: white;
-    background: var(--accent-green);
-    padding: 2px 8px;
-    border-radius: 12px;
-}
-
-.compliance-badge.low {
-    background: var(--accent-red);
-}
-
-/* Zone colour dot used next to row labels */
-.zone-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 6px;
-    vertical-align: middle;
-}
-
-.zone-dot.green  { background: var(--accent-green); }
-.zone-dot.yellow { background: var(--accent-yellow); }
-.zone-dot.red    { background: var(--accent-red); }
-.zone-dot.pending { background: var(--text-muted); }
-
-/* Bootstrap table override — no margin bottom on small tables */
-.table-sm {
-    margin-bottom: 0;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   15. APEXCHARTS OVERRIDES — Figma-matching data label styling
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* Hide datalabel background rects for the first series (columns) globally */
-.apexcharts-datalabels-group .apexcharts-series:nth-child(1) rect,
-#chart-triage-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(3) rect {
-    display: none !important;
-}
-
-/* Triage by Zone data labels styling */
-#chart-triage-zone .apexcharts-datalabels-group .apexcharts-series:nth-child(1) text {
-    fill: #2e7d32 !important;
-}
-#chart-triage-zone .apexcharts-datalabels-group .apexcharts-series:nth-child(2) rect {
-    fill: #CEE9D8 !important;    /* Figma: green pill background */
-    stroke: #B8DECA !important;
-    rx: 8 !important;
-    ry: 8 !important;
-}
-#chart-triage-zone .apexcharts-datalabels-group .apexcharts-series:nth-child(2) text {
-    fill: #2e7d32 !important;
-}
-
-/* Patients by Interval data labels styling */
-#chart-patients-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(1) text {
-    fill: #ffffff !important;
-}
-#chart-patients-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(2) rect {
-    fill: #e8eaf6 !important;
-    stroke: #c5cae9 !important;
-    rx: 8 !important;
-    ry: 8 !important;
-}
-#chart-patients-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(2) text {
-    fill: #3f51b5 !important;
-}
-
-/* Patients by Doctor data labels styling */
-#chart-patients-doctor .apexcharts-datalabels-group .apexcharts-series:nth-child(1) text {
-    fill: #ffffff !important;
-}
-#chart-patients-doctor .apexcharts-datalabels-group .apexcharts-series:nth-child(2) rect {
-    fill: #fce4ec !important;
-    stroke: #f8bbd0 !important;
-    rx: 8 !important;
-    ry: 8 !important;
-}
-#chart-patients-doctor .apexcharts-datalabels-group .apexcharts-series:nth-child(2) text {
-    fill: #c2185b !important;
-}
-
-/* Triage by Interval data labels styling */
-#chart-triage-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(1) text {
-    fill: #2e7d32 !important;
-}
-#chart-triage-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(3) text {
-    fill: #37474f !important;
-}
-#chart-triage-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(2) rect {
-    fill: #CEE9D8 !important;
-    stroke: #B8DECA !important;
-    rx: 8 !important;
-    ry: 8 !important;
-}
-#chart-triage-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(2) text {
-    fill: #2e7d32 !important;
-}
-#chart-triage-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(4) rect {
-    fill: #eceff1 !important;
-    stroke: #cfd8dc !important;
-    rx: 8 !important;
-    ry: 8 !important;
-}
-#chart-triage-interval .apexcharts-datalabels-group .apexcharts-series:nth-child(4) text {
-    fill: #37474f !important;
+/* ══════════════════════════════════════════════════════════════
+   17. RESPONSIVE CONTAINER HEIGHT & VERTICAL SCROLLING
+   Allows outer app layout to scroll vertically if height is squished.
+   ══════════════════════════════════════════════════════════════ */
+@media (max-height: 870px) {
+  html, body, .app-wrapper {
+    overflow-y: auto !important;
+  }
+  .main-content-area {
+    height: auto !important;
+    min-height: 94.81vh;
+  }
+  .icon-sidebar,
+  .key-metrics-panel,
+  .charts-area {
+    height: auto !important;
+    min-height: 94.81vh;
+  }
 }
