@@ -2,32 +2,24 @@
 {% load static %}
 {% load time_filters %}
 
-{# ═══════════════════════════════════════════════════════════ #}
-{# NAVBAR                                                      #}
-{# ═══════════════════════════════════════════════════════════ #}
 {% block navbar %}
-
+{# Navbar Left Content #}
 <div class="navbar-left">
     <span class="hamburger-icon"><i class="bi bi-list"></i></span>
     <div class="navbar-logo-tile"><span class="s">S</span><span class="n">N</span></div>
     <span class="navbar-title">Management Live</span>
 </div>
 
+{# Navbar Right Content #}
 <div class="navbar-right">
     <a href="#"><i class="bi bi-house-door-fill"></i> Home</a>
     <a href="#">Admissions&nbsp;<i class="bi bi-chevron-down"></i></a>
     <div class="user-avatar">AB</div>
 </div>
-
 {% endblock %}
 
-
-{# ═══════════════════════════════════════════════════════════ #}
-{# MAIN CONTENT: Sidebar | Key Metrics | Charts Area           #}
-{# ═══════════════════════════════════════════════════════════ #}
 {% block content %}
-
-{# ── COLUMN 1: SIDEBAR ── #}
+{# Column 1: Sidebar #}
 <aside class="icon-sidebar">
     <div class="sidebar-icon" title="Search"><i class="bi bi-search"></i></div>
     <div class="sidebar-icon" title="Filter"><i class="bi bi-funnel"></i></div>
@@ -42,15 +34,11 @@
     <div class="sidebar-icon active" title="Reports"><i class="bi bi-bar-chart-fill"></i></div>
 </aside>
 
-
-{# ── COLUMN 2: KEY METRICS PANEL ── #}
+{# Column 2: Key Metrics Panel #}
 <section class="key-metrics-panel">
-
     <header class="km-header">Key Metrics</header>
-
     <div class="km-list">
-
-        {# 1. Registration Time #}
+        {# Registration Time #}
         <div class="km-row">
             <div class="km-label-col">
                 <span class="km-sublabel">Queue to Registration</span>
@@ -61,7 +49,7 @@
             </div>
         </div>
 
-        {# 2. Time to Triage #}
+        {# Time to Triage #}
         <div class="km-row">
             <div class="km-label-col">
                 <span class="km-sublabel">Registration to Triage</span>
@@ -72,7 +60,7 @@
             </div>
         </div>
 
-        {# 3. Time to Consult #}
+        {# Time to Consult #}
         <div class="km-row">
             <div class="km-label-col">
                 <span class="km-sublabel">Triage to Consult</span>
@@ -83,7 +71,7 @@
             </div>
         </div>
 
-        {# 4. In Zone Time #}
+        {# In Zone Time #}
         <div class="km-row">
             <div class="km-label-col">
                 <span class="km-sublabel">Triage End to Discharge</span>
@@ -94,7 +82,7 @@
             </div>
         </div>
 
-        {# 5. Treatment Time #}
+        {# Treatment Time #}
         <div class="km-row">
             <div class="km-label-col">
                 <span class="km-sublabel">Consultation to Discharge</span>
@@ -105,7 +93,7 @@
             </div>
         </div>
 
-        {# 6. Lab Processing Time #}
+        {# Lab Processing Time #}
         <div class="km-row">
             <div class="km-label-col">
                 <span class="km-sublabel">Lab Order Request to Processing</span>
@@ -116,7 +104,7 @@
             </div>
         </div>
 
-        {# 7. Radiology Processing Time #}
+        {# Radiology Processing Time #}
         <div class="km-row">
             <div class="km-label-col">
                 <span class="km-sublabel">Radiology Order Request to Processing</span>
@@ -127,7 +115,7 @@
             </div>
         </div>
 
-        {# 8. IP Transfers — highlighted row with count badge + time #}
+        {# IP Transfers #}
         <div class="km-row km-row-highlight">
             <div class="km-label-col">
                 <span class="km-sublabel">UCC Discharge to IP Bed Allotment</span>
@@ -143,13 +131,10 @@
                 </div>
             </div>
         </div>
+    </div>
 
-    </div>{# /.km-list #}
-
-
-    {# ── FOOTER: totals + payor breakdown ── #}
+    {# Footer: Totals and Payor Breakdown #}
     <footer class="km-footer">
-
         <div class="km-totals-row">
             <div class="km-total-box">
                 <span class="km-total-lbl">Total Visits</span>
@@ -167,7 +152,6 @@
         </div>
 
         <div class="km-payor-grid">
-
             <div class="km-payor-item">
                 <div class="km-payor-hdr ins">
                     <i class="bi bi-shield-check"></i> Insurance
@@ -207,24 +191,18 @@
                     <i class="bi bi-clock ki"></i>{{ completed.Residency.Local.time|seconds_to_hhmm }}
                 </div>
             </div>
-
-        </div>{# /.km-payor-grid #}
-
+        </div>
     </footer>
+</section>
 
-</section>{# /.key-metrics-panel #}
-
-
-{# ── COLUMN 3: CHARTS AREA ── #}
+{# Column 3: Charts Area #}
 <main class="charts-area">
 
-    {# ════════════ ROW 1: Zone Statistics + Triage by Interval ════════════ #}
+    {# Row 1: Zone Statistics + Triage by Interval #}
     <div class="chart-row-top">
 
-        {# Zone Statistics Card (div-based rows, not table) #}
+        {# Zone Statistics #}
         <div class="zone-stats-card">
-
-            {# Header: title pill + 3 zone colour pills #}
             <div class="zs-header">
                 <div class="zs-title-pill">Zone Statistics</div>
                 <div class="zs-zone-pill g">Green Zone</div>
@@ -232,10 +210,7 @@
                 <div class="zs-zone-pill r">Red Zone</div>
             </div>
 
-            {# Six data rows #}
             <div class="zs-data-rows">
-
-                {# Total Visits — tinted count cells #}
                 <div class="zs-row">
                     <div class="zs-row-lbl"><i class="bi bi-people"></i>Total Visits</div>
                     <div class="zs-cell gbg"><span class="zs-count">{{ zonestats.green.total_visits_count }}</span></div>
@@ -243,7 +218,6 @@
                     <div class="zs-cell rbg"><span class="zs-count">{{ zonestats.red.total_visits_count }}</span></div>
                 </div>
 
-                {# Active #}
                 <div class="zs-row">
                     <div class="zs-row-lbl"><i class="bi bi-activity"></i>Active</div>
                     <div class="zs-cell gbg"><span class="zs-count">{{ zonestats.green.active_count }}</span></div>
@@ -251,7 +225,6 @@
                     <div class="zs-cell rbg"><span class="zs-count">{{ zonestats.red.active_count }}</span></div>
                 </div>
 
-                {# Discharged #}
                 <div class="zs-row">
                     <div class="zs-row-lbl"><i class="bi bi-box-arrow-right"></i>Discharged</div>
                     <div class="zs-cell gbg"><span class="zs-count">{{ zonestats.green.discharge_count }}</span></div>
@@ -259,7 +232,6 @@
                     <div class="zs-cell rbg"><span class="zs-count">{{ zonestats.red.discharge_count }}</span></div>
                 </div>
 
-                {# Average Triage Time — white pill with clock + hh:mm #}
                 <div class="zs-row">
                     <div class="zs-row-lbl"><i class="bi bi-stopwatch"></i>Average Triage Time</div>
                     <div class="zs-cell gbg">
@@ -279,7 +251,6 @@
                     </div>
                 </div>
 
-                {# Average Hold Time #}
                 <div class="zs-row">
                     <div class="zs-row-lbl"><i class="bi bi-pause-circle"></i>Average Hold time</div>
                     <div class="zs-cell gbg">
@@ -299,7 +270,6 @@
                     </div>
                 </div>
 
-                {# Average Visit Time #}
                 <div class="zs-row">
                     <div class="zs-row-lbl"><i class="bi bi-clock"></i>Average Visit Time</div>
                     <div class="zs-cell gbg">
@@ -318,11 +288,10 @@
                         </span>
                     </div>
                 </div>
+            </div>
+        </div>
 
-            </div>{# /.zs-data-rows #}
-        </div>{# /.zone-stats-card #}
-
-        {# Triage by Interval chart #}
+        {# Triage by Interval #}
         <div class="chart-card">
             <div class="cc-header">
                 <span class="cc-title">Traige by <span class="cc-accent">Interval</span></span>
@@ -342,11 +311,9 @@
                 <span class="legend-item"><span class="legend-dot legend-col-triage-notdone-avg"></span>Traige Not done (Avg Time)</span>
             </div>
         </div>
+    </div>
 
-    </div>{# /.chart-row-top #}
-
-
-    {# ════════════ ROW 2: Three equal charts ════════════ #}
+    {# Row 2: Three Charts #}
     <div class="chart-row-mid">
 
         {# Triage by Zone #}
@@ -405,19 +372,16 @@
                 <span class="legend-item"><span class="legend-dot legend-col-doc-avg"></span>Avg Time</span>
             </div>
         </div>
+    </div>
 
-    </div>{# /.chart-row-mid #}
-
-
-    {# ════════════ ROW 3: Waiting Status + Cards + Doctor Stats ════════════ #}
+    {# Row 3: Waiting Status & Doctor Stats #}
     <div class="chart-row-bot">
 
-        {# Current Waiting Status description card #}
+        {# Current Waiting Status #}
         <div class="waiting-desc-card">
             <span class="wd-subtitle">Current</span>
             <div class="wd-title">Waiting Status</div>
             <div class="wd-graphic">
-                {# Sitting person + clock SVG — pure inline SVG, no images needed #}
                 <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="50" cy="16" r="11" fill="#CCCCCC"/>
                     <path d="M30 54C30 39 40 33 50 33C60 33 67 39 69 50L69 76L58 76L58 52C58 49 54 46 50 46C46 46 42 49 42 52L42 90L30 90Z" fill="#CCCCCC"/>
@@ -429,9 +393,8 @@
             </div>
         </div>
 
-        {# For Triage + For Consultation stacked #}
+        {# Stacked Waiting Cards #}
         <div class="waiting-cards-col">
-
             <div class="wc-card">
                 <div class="wc-header triage">
                     <i class="bi bi-briefcase-medical-fill"></i>
@@ -471,14 +434,10 @@
                     </div>
                 </div>
             </div>
+        </div>
 
-        </div>{# /.waiting-cards-col #}
-
-
-        {# Doctor Statistics card #}
+        {# Doctor Statistics #}
         <div class="ds-card">
-
-            {# Glassmorphism header #}
             <div class="ds-header">
                 <div class="ds-header-overlay"></div>
                 <div class="ds-header-content">
@@ -492,14 +451,12 @@
                 </div>
             </div>
 
-            {# Custom column headers (Doctor / Patients / Time) #}
             <div class="ds-col-headers">
                 <span class="ds-th">Doctor</span>
                 <span class="ds-th">Patients</span>
                 <span class="ds-th">Time</span>
             </div>
 
-            {# Datatables-enhanced table #}
             <div class="ds-table-wrap">
                 <table id="doctorTable">
                     <thead>
@@ -522,19 +479,13 @@
                     </tbody>
                 </table>
             </div>
+        </div>
 
-        </div>{# /.ds-card #}
-
-    </div>{# /.chart-row-bot #}
-
-</main>{# /.charts-area #}
-
+    </div>
+</main>
 {% endblock %}
 
-
-{# ═══════════════════════════════════════════════════════════ #}
-{# INJECT JSON + LOAD dashboard.js                             #}
-{# ═══════════════════════════════════════════════════════════ #}
+{# Inject JSON + Load dashboard.js #}
 {% block extra_js %}
 <script>
     var dashboardData = JSON.parse("{{ jsonData|escapejs }}");

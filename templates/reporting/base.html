@@ -5,93 +5,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Management Live | SopeONow</title>
 
-    <!-- Google Fonts — Roboto: matching Figma design specification -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <!-- Material Icons — for arrow_drop_down and other Figma icons -->
+    
+    <!-- Material Icons -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
-    <!-- 1. Bootstrap 5.3.3 — grid, utilities, badges -->
+    <!-- Bootstrap CSS -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
           crossorigin="anonymous">
 
-    <!-- 2. Bootstrap Icons 1.11.3 — free icon set for sidebar + metric icons -->
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-
-
-    <!-- 4. ApexCharts CSS — required for chart rendering -->
+    <!-- ApexCharts CSS -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/apexcharts/dist/apexcharts.css">
 
-    <!-- 5. Custom dashboard CSS — MUST be last to override CDN defaults -->
+    <!-- Custom dashboard CSS -->
     <link rel="stylesheet" href="{% static 'reporting/css/dashboard.css' %}?v=2.2">
 </head>
 <body>
 
-    <!--
-        .app-wrapper: CSS Grid root — two rows: navbar (5.5vh) + content (94.5vh)
-        This is the outermost no-scroll container. overflow: hidden lives here.
-        Think of it as the <Layout> component in React that wraps every page.
-    -->
+    <!-- App Wrapper Root Container -->
     <div class="app-wrapper">
 
-        <!-- ═══ TOP NAVBAR (5.5vh) ═══════════════════════════════════════════ -->
-        <!--
-            BLOCK: navbar — child templates fill this slot with nav content.
-            Equivalent to React's {children} prop — base template is the wrapper,
-            child templates provide the inner content.
-        -->
+        <!-- Top Navbar -->
         <nav class="top-navbar">
             {% block navbar %}{% endblock %}
         </nav>
 
-        <!-- ═══ MAIN CONTENT AREA (94.5vh) ══════════════════════════════════ -->
-        <!--
-            Three-column CSS Grid: sidebar (4vw) + key metrics (24vw) + charts (72vw)
-            All 3 columns must fit within 100vw — no horizontal overflow.
-        -->
+        <!-- Main Content Area -->
         <div class="main-content-area">
             {% block content %}{% endblock %}
         </div>
 
-    </div><!-- /.app-wrapper -->
+    </div>
 
-
-    <!-- ═══════════════════════════════════════════════════════════════════════
-         CDN JavaScript — ORDER IS CRITICAL
-         1. jQuery first (Datatables, Bootstrap JS depend on it)
-         2. Bootstrap Bundle (includes Popper.js for dropdowns)
-         3. ApexCharts (must exist before dashboard.js references it)
-         4. jQuery Datatables core
-         5. Datatables Bootstrap5 plugin (styles Datatables to match BS5)
-         BLOCK extra_js comes last — child templates add jsonData + dashboard.js
-         ═══════════════════════════════════════════════════════════════════════ -->
-
-    <!-- 1. jQuery 3.7.1 -->
+    <!-- Vendor Script Dependencies -->
+    
+    <!-- jQuery -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
-    <!-- 2. Bootstrap 5.3.3 Bundle (JS + Popper) -->
+    <!-- Bootstrap Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- 3. ApexCharts — chart rendering library -->
+    <!-- ApexCharts -->
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
-    <!-- 4. jQuery Datatables core JS -->
+    <!-- jQuery Datatables -->
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 
-
-
-    <!--
-        BLOCK: extra_js — child template fills this with jsonData script + dashboard.js.
-        Loading dashboard.js here (AFTER all CDN scripts) ensures ApexCharts,
-        jQuery, and Datatables are all available when dashboard.js runs.
-        Equivalent to: putting app.js last in an HTML body, after all vendor scripts.
-    -->
+    <!-- Additional Custom Scripts -->
     {% block extra_js %}{% endblock %}
 
 </body>

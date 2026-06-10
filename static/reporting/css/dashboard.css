@@ -1,58 +1,21 @@
-/*
- * dashboard.css — SopeONow Reporting Dashboard
- *
- * Rebuilt from Figma CSS (1920 × 1080 canvas). All colours, proportions and
- * font-sizes are taken verbatim from the Figma design file.
- *
- * Grid maths (from Figma absolute positions):
- *   Sidebar      :  100 px / 1920 px = 5.21 vw
- *   Key Metrics  :  536 px / 1920 px = 27.92 vw
- *   Charts area  : 1284 px / 1920 px = 66.87 vw
- *   ─────────────────────────────────────────────── 100 vw ✓
- *
- *   Navbar       :  56 px / 1080 px  =  5.19 vh
- *   Content area : 1024 px / 1080 px = 94.81 vh  ✓
- *
- *   Chart rows (from Figma element heights):
- *     Top row    : 279 / 1080 = 25.83 vh
- *     Middle row : 279 / 1080 = 25.83 vh
- *     Bottom row : 426 / 1080 = 39.44 vh   (or flex-grow to fill)
- *
- * ZERO inline styles — every rule lives here.
- * ZERO scroll     — overflow: hidden on every container.
- */
-
-/* ══════════════════════════════════════════════════════════════
-   1. DESIGN TOKENS  (Figma CSS colour names, verbatim)
-   ══════════════════════════════════════════════════════════════ */
+/* Design tokens */
 :root {
-  /* Navy palette */
   --n500: #01024E;
-  --n400: #343571;   /* Navy-400 */
-  --n300: #676795;   /* Navy-300 */
-  --n050: #EBEBFF;   /* Navy-50  */
-  --n030: #F8F8FF;   /* Navy-30  */
-
-  /* Maroon / plum */
+  --n400: #343571;
+  --n300: #676795;
+  --n050: #EBEBFF;
+  --n030: #F8F8FF;
   --maroon:  #8B4367;
   --plum:    #543864;
-
-  /* Success / green */
-  --s400: #5CB176;   /* success-400 – good time values   */
-  --s300: #72C090;   /* success-300 – chart bars & lines */
-  --s200: #CEE9D8;   /* success-200 – pill backgrounds   */
+  --s400: #5CB176;
+  --s300: #72C090;
+  --s200: #CEE9D8;
   --s100: #C6F0C2;
   --s050: #F1FDEF;
-
-  /* Warning */
   --w300: #F29D41;
   --w050: #FDF4DC;
-
-  /* Cherry / red */
   --red:   #FF6464;
-  --red10: #FFF9F9;  /* cherry-20 */
-
-  /* Neutral grey text */
+  --red10: #FFF9F9;
   --t333: #333333;
   --t555: #555555;
   --t777: #777777;
@@ -61,15 +24,11 @@
   --tccc: #CCCCCC;
   --tddd: #DDDDDD;
   --teee: #EEEEEE;
-
-  /* Surfaces */
   --white:   #FFFFFF;
-  --bglight: #F9F6F6;  /* bg-light-3 */
+  --bglight: #F9F6F6;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   2. RESET + GLOBAL NO-SCROLL
-   ══════════════════════════════════════════════════════════════ */
+/* Reset and global layout */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
@@ -82,9 +41,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   3. ROOT GRID: Navbar 5.19vh | Content 94.81vh
-   ══════════════════════════════════════════════════════════════ */
+/* Root app layout grid */
 .app-wrapper {
   display: grid;
   grid-template-rows: 5.19vh 94.81vh;
@@ -93,12 +50,7 @@ html, body {
   overflow: hidden;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   4. NAVBAR  (5.19vh)
-   Figma: #F9F6F6 left section; right section gradient:
-          linear-gradient(90deg, #FFE0E0 1.36%, #FF6464 86.49%)
-   Right portion starts at ~425 px  (22.1 % of 1920 px)
-   ══════════════════════════════════════════════════════════════ */
+/* Top navbar */
 .top-navbar {
   height: 5.19vh;
   min-height: 5.19vh;
@@ -124,7 +76,7 @@ html, body {
   cursor: pointer;
 }
 
-/* Two-tone SN logo tile */
+/* Two-tone logo tile */
 .navbar-logo-tile {
   width: 42px;
   height: 24px;
@@ -139,7 +91,6 @@ html, body {
 .navbar-logo-tile .s { color: var(--red);  font-weight: 900; font-size: 12px; letter-spacing: -1px; }
 .navbar-logo-tile .n { color: var(--n400); font-weight: 900; font-size: 12px; letter-spacing: -1px; }
 
-/* "Management Live" – Figma: Roboto 500 20px Navy-400 */
 .navbar-title {
   font-weight: 500;
   font-size: clamp(13px, 1.85vh, 22px);
@@ -147,7 +98,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* Right gradient strip */
+/* Right gradient navigation bar */
 .navbar-right {
   flex: 1;
   height: 100%;
@@ -170,7 +121,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* User avatar – Figma: warning-50 bg (#FDF4DC), warning-300 text (#F29D41) */
+/* User avatar badge */
 .user-avatar {
   width: clamp(26px, 3.15vh, 36px);
   height: clamp(26px, 3.15vh, 36px);
@@ -185,9 +136,7 @@ html, body {
   flex-shrink: 0;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   5. MAIN CONTENT AREA  (three-column grid)
-   ══════════════════════════════════════════════════════════════ */
+/* Main content area columns */
 .main-content-area {
   display: grid;
   grid-template-columns: 5.21vw 27.92vw 66.87vw;
@@ -195,10 +144,7 @@ html, body {
   overflow: hidden;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   6. LEFT SIDEBAR  (5.21vw)
-   Figma: linear-gradient(179.66deg, #8B4367 0.09%, #343571 99.86%)
-   ══════════════════════════════════════════════════════════════ */
+/* Icon sidebar styling */
 .icon-sidebar {
   background: linear-gradient(179.66deg, #8B4367 0.09%, #343571 99.86%);
   box-shadow: 4px 4px 16px rgba(0,0,0,0.2);
@@ -231,9 +177,7 @@ html, body {
   width: 3px; background: var(--white); border-radius: 0 2px 2px 0;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   7. KEY METRICS PANEL  (27.92vw)
-   ══════════════════════════════════════════════════════════════ */
+/* Key metrics panel */
 .key-metrics-panel {
   height: 94.81vh;
   background: var(--bglight);
@@ -243,7 +187,7 @@ html, body {
   border-right: 1px solid rgba(220, 200, 210, 0.7);
 }
 
-/* Pink gradient header – Figma: image + rgba overlay */
+/* Key metrics panel header */
 .km-header {
   background: linear-gradient(100.36deg,
     rgba(255,162,162,0.78) 1.92%,
@@ -257,7 +201,7 @@ html, body {
   flex-shrink: 0;
 }
 
-/* Metric rows fill remaining space evenly */
+/* Key metrics list container */
 .km-list {
   flex: 1;
   overflow: hidden;
@@ -265,7 +209,7 @@ html, body {
   flex-direction: column;
 }
 
-/* Individual metric row */
+/* Key metrics row item */
 .km-row {
   display: flex;
   justify-content: space-between;
@@ -278,7 +222,7 @@ html, body {
   gap: 0.4vw;
 }
 
-/* Highlighted row (IP Transfers) */
+/* Highlighted metric row */
 .km-row-highlight {
   background: rgba(204,204,220,0.35);
   border: 0.2px solid var(--n500);
@@ -288,7 +232,6 @@ html, body {
 
 .km-label-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.05vh; }
 
-/* Figma: font 400 12px #777 */
 .km-sublabel {
   font-size: clamp(9px, 1.11vh, 13px);
   color: var(--t777);
@@ -297,7 +240,6 @@ html, body {
   text-overflow: ellipsis;
 }
 
-/* Figma: font 700 24px #333 */
 .km-label {
   font-weight: 700;
   font-size: clamp(11px, 2.22vh, 26px);
@@ -307,10 +249,8 @@ html, body {
   text-overflow: ellipsis;
 }
 
-/* Time value group */
 .km-time-group { display: flex; align-items: center; gap: 0.35vw; flex-shrink: 0; }
 
-/* Figma: font 700 30px, red = #FF6464, green = #5CB176 */
 .km-time {
   display: flex;
   align-items: center;
@@ -326,7 +266,6 @@ html, body {
 .km-time.grn-t { color: rgba(92,177,118,0.7); }
 .km-time .ki   { font-size: clamp(10px, 1.57vh, 18px); color: var(--taaa); }
 
-/* IP Transfers count badge */
 .km-count-badge {
   background: var(--teee);
   border-radius: 2px;
@@ -341,10 +280,9 @@ html, body {
   flex-shrink: 0;
 }
 
-/* ── KEY METRICS FOOTER ── */
+/* Key metrics footer */
 .km-footer { flex-shrink: 0; background: var(--n300); border-radius: 15px 15px 0 0; overflow: hidden; }
 
-/* Total Visits | Visit Time row */
 .km-totals-row { display: grid; grid-template-columns: 1fr 1fr; min-height: 11.6vh; }
 
 .km-total-box {
@@ -365,15 +303,13 @@ html, body {
 .km-total-lbl  { font-weight: 700; font-size: clamp(10px, 1.48vh, 17px); color: var(--white); }
 .km-total-sub  { font-size: clamp(8px, 0.93vh, 11px); color: var(--teee); text-align: center; line-height: 1.2; }
 
-/* Gray rounded box for total visits number */
 .km-total-num-wrap { background: rgba(255,255,255,0.3); border-radius: 4px; padding: 0.2vh 1vw; }
 .km-total-num { font-weight: 700; font-size: clamp(22px, 4.63vh, 55px); line-height: 1; color: var(--white); }
 
-/* Cherry box for visit time */
 .km-time-num-wrap { background: var(--red10); border-radius: 4px; padding: 0.2vh 0.5vw; }
 .km-time-num { font-weight: 700; font-size: clamp(22px, 4.63vh, 55px); line-height: 1; color: var(--red); }
 
-/* 2 × 2 payor grid */
+/* Key metrics payor breakdown grid */
 .km-payor-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -411,10 +347,7 @@ html, body {
 .km-payor-time.red   { color: rgba(255,100,100,0.7); }
 .km-payor-time .ki   { font-size: clamp(9px, 1.3vh, 14px); color: var(--taaa); }
 
-/* ══════════════════════════════════════════════════════════════
-   8. CHARTS AREA  (66.87vw × 94.81vh)
-   Three flex rows — heights from Figma element sizes
-   ══════════════════════════════════════════════════════════════ */
+/* Charts area layout */
 .charts-area {
   height: 94.81vh;
   display: flex;
@@ -425,7 +358,7 @@ html, body {
   overflow: hidden;
 }
 
-/* Row 1: Zone Stats (66.9%) + Triage by Interval (33.1%) */
+/* 1st row charts: Zone Stats and Triage by Interval */
 .chart-row-top {
   display: grid;
   grid-template-columns: 66.9fr 33.1fr;
@@ -435,7 +368,7 @@ html, body {
   flex-shrink: 0;
 }
 
-/* Row 2: three equal charts */
+/* 2nd row charts: Triage Zone, Patients Interval, Patients Doctor */
 .chart-row-mid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -445,7 +378,7 @@ html, body {
   flex-shrink: 0;
 }
 
-/* Row 3: Waiting desc | Waiting cards | Doctor Stats — proportions 197:371:686 */
+/* 3rd row charts: Waiting description, Waiting cards, Doctor Stats */
 .chart-row-bot {
   display: grid;
   grid-template-columns: 1fr 1.88fr 3.48fr;
@@ -454,11 +387,7 @@ html, body {
   min-height: 300px;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   9. CHART CARD  (shared styles)
-   Figma: white bg, border 0.5px #ddd, border-radius 8px,
-          box-shadow: -4px -4px 8px rgba(221,221,221,.25), 4px 4px 8px rgba(0,0,0,.15)
-   ══════════════════════════════════════════════════════════════ */
+/* Chart card shared layout */
 .chart-card {
   background: var(--white);
   border: 0.5px solid var(--tddd);
@@ -471,7 +400,6 @@ html, body {
   min-height: 0;
 }
 
-/* Card header – white bg, Roboto 700 18px #555 */
 .cc-header {
   padding: 0.25vh 0.7vw;
   display: flex;
@@ -488,10 +416,8 @@ html, body {
   color: var(--t555);
 }
 
-/* Cherry-coloured accent word in title */
 .cc-accent { color: var(--red); }
 
-/* Toolbar icons (+ − zoom hand menu) */
 .cc-toolbar {
   display: flex;
   align-items: center;
@@ -501,13 +427,9 @@ html, body {
   cursor: pointer;
 }
 
-/* ApexCharts container — overflow:hidden; built-in legend is suppressed by
-   .apexcharts-legend { display:none } so no chart content needs to overflow. */
 .cc-body { flex: 1; overflow: hidden; min-height: 0; }
 
-/* ══════════════════════════════════════════════════════════════
-   10. ZONE STATISTICS CARD
-   ══════════════════════════════════════════════════════════════ */
+/* Zone statistics card container and rows */
 .zone-stats-card {
   background: var(--white);
   border-radius: 4px;
@@ -519,7 +441,6 @@ html, body {
   min-height: 0;
 }
 
-/* Header row with zone pill buttons */
 .zs-header {
   display: grid;
   grid-template-columns: 2.3fr 1fr 1fr 1fr;
@@ -530,7 +451,6 @@ html, body {
   border-bottom: 0.2px solid rgba(170,170,170,0.4);
 }
 
-/* "Zone Statistics" pill – Navy-300 bg, left Navy-500 border */
 .zs-title-pill {
   background: var(--n300);
   color: var(--white);
@@ -543,7 +463,6 @@ html, body {
   white-space: nowrap;
 }
 
-/* Zone coloured pills */
 .zs-zone-pill {
   border-radius: 10px;
   padding: 0.42vh 0;
@@ -556,10 +475,8 @@ html, body {
 .zs-zone-pill.y { background: var(--w300); }
 .zs-zone-pill.r { background: var(--red);  }
 
-/* Flex data rows container */
 .zs-data-rows { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
 
-/* One data row – mirrors header grid */
 .zs-row {
   display: grid;
   grid-template-columns: 2.3fr 1fr 1fr 1fr;
@@ -586,7 +503,6 @@ html, body {
 }
 .zs-row-lbl i { font-size: clamp(10px, 1.67vh, 19px); }
 
-/* Data cell */
 .zs-cell {
   display: flex;
   align-items: center;
@@ -595,14 +511,12 @@ html, body {
   border-radius: 10px;
 }
 
-/* Figma tinted count cells */
 .zs-cell.gbg { background: rgba(198,240,194,0.5); }
 .zs-cell.ybg { background: rgba(245,190,103,0.5); opacity: 0.85; }
 .zs-cell.rbg { background: rgba(255,224,224,0.6); }
 
 .zs-count { font-weight: 700; font-size: clamp(10px, 1.85vh, 22px); color: var(--t777); }
 
-/* Time pill: white rounded, clock icon + hh:mm */
 .zs-time-pill {
   display: inline-flex;
   align-items: center;
@@ -619,18 +533,13 @@ html, body {
 .zs-time-pill.red   { color: rgba(255,100,100,0.7); }
 .zs-time-pill i     { font-size: clamp(8px, 1.2vh, 13px); color: var(--taaa); }
 
-/* ══════════════════════════════════════════════════════════════
-   11. CHART IDS  (ApexCharts sizing)
-   ══════════════════════════════════════════════════════════════ */
+/* Chart element identifiers */
 #chart-triage-interval,
 #chart-triage-zone,
 #chart-patients-interval,
 #chart-patients-doctor { width: 100%; min-height: 0; }
 
-/* ══════════════════════════════════════════════════════════════
-   12. BOTTOM ROW — WAITING STATUS DESCRIPTION
-   Figma: cherry-20 bg, border 0.5px #ddd
-   ══════════════════════════════════════════════════════════════ */
+/* Bottom row waiting status description card */
 .waiting-desc-card {
   background: var(--red10);
   border: 0.5px solid var(--tddd);
@@ -650,9 +559,7 @@ html, body {
 .wd-graphic { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; opacity: 0.45; }
 .wd-graphic svg { height: 100%; max-height: 18vh; width: auto; }
 
-/* ══════════════════════════════════════════════════════════════
-   13. BOTTOM ROW — FOR TRIAGE / FOR CONSULTATION CARDS
-   ══════════════════════════════════════════════════════════════ */
+/* Bottom row stacked waiting status cards */
 .waiting-cards-col {
   display: flex;
   flex-direction: column;
@@ -673,7 +580,6 @@ html, body {
   min-height: 0;
 }
 
-/* Dark gradient card header */
 .wc-header {
   flex-shrink: 0;
   display: flex;
@@ -689,7 +595,6 @@ html, body {
 .wc-header-for   { font-size: clamp(9px, 1.3vh, 15px); font-weight: 400; opacity: 0.85; }
 .wc-header-label { font-size: clamp(12px, 2.04vh, 24px); font-weight: 700; }
 
-/* Card body: patient icon + count | divider | clock + time */
 .wc-body {
   flex: 1;
   display: flex;
@@ -708,7 +613,6 @@ html, body {
 .wc-time-group { display: flex; align-items: center; gap: 0.4vw; }
 .wc-time-icon  { font-size: clamp(14px, 1.93vh, 22px); color: var(--taaa); }
 
-/* Figma: 45px font, rgba() colours */
 .wc-time-val {
   font-weight: 700;
   font-size: clamp(20px, 4.17vh, 50px);
@@ -717,10 +621,7 @@ html, body {
 .wc-time-val.red   { color: rgba(255,100,100,0.7); }
 .wc-time-val.green { color: rgba(92,177,118,0.7); }
 
-/* ══════════════════════════════════════════════════════════════
-   14. DOCTOR STATISTICS CARD
-   Figma: 686×426px card, glassmorphism header, custom table, pagination
-   ══════════════════════════════════════════════════════════════ */
+/* Doctor statistics card and custom search */
 .ds-card {
   background: var(--white);
   border-radius: 8px;
@@ -732,7 +633,6 @@ html, body {
   min-height: 0;
 }
 
-/* Header with gradient overlay – Figma: 121px height */
 .ds-header {
   position: relative;
   flex-shrink: 0;
@@ -742,7 +642,6 @@ html, body {
   background: #8B9DCB;
 }
 
-/* Figma gradient overlay on header */
 .ds-header-overlay {
   position: absolute;
   inset: 0;
@@ -763,7 +662,6 @@ html, body {
   padding: 0 1.5vw;
 }
 
-/* "Doctor Statistics" – Figma: Roboto 700 32px white */
 .ds-title {
   font-weight: 700;
   font-size: clamp(16px, 2.96vh, 36px);
@@ -773,7 +671,6 @@ html, body {
   gap: 0.5vw;
 }
 
-/* Search box – Figma: 280×34px, inset shadow */
 .ds-search-wrap {
   position: relative;
   width: 14.58vw;
@@ -800,7 +697,7 @@ html, body {
   font-size: 1.48vh; color: var(--n400); pointer-events: none;
 }
 
-/* Custom column header row – Figma: Navy-30 (#F8F8FF), rounded, height 38px */
+/* Doctor statistics column headers */
 .ds-col-headers {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
@@ -821,7 +718,7 @@ html, body {
 .ds-th:nth-child(2) { justify-content: center; }
 .ds-th:nth-child(3) { justify-content: flex-end; }
 
-/* Table scroll wrapper */
+/* Doctor statistics table scroll wrapper */
 .ds-table-wrap {
   flex: 1;
   overflow: hidden;
@@ -831,23 +728,18 @@ html, body {
   min-height: 0;
 }
 
-/* ── DataTables overrides ── */
+/* DataTables library overrides */
 .dataTables_wrapper {
   flex: 1;
   display: flex;
   flex-direction: column;
-  /* overflow:hidden removed — it was clipping the pagination row            */
-  /* when table rows filled the container. With pageLength:4 and flex layout */
-  /* the paginate div sits naturally below the 4 rows within visible bounds.  */
   min-height: 0;
 }
 
-/* Hide default DT controls – we have custom header & search */
 .dataTables_wrapper .dataTables_filter,
 .dataTables_wrapper .dataTables_info,
 .dataTables_wrapper .dataTables_length { display: none !important; }
 
-/* Table element */
 #doctorTable {
   width: 100% !important;
   border-collapse: separate !important;
@@ -855,7 +747,6 @@ html, body {
 }
 #doctorTable thead { display: none; }
 
-/* Body rows – Figma: white, border 0.5px #ddd, radius 10px, height 41.35px */
 #doctorTable tbody tr td {
   height: 3.83vh;
   padding: 0 0.83vw !important;
@@ -872,7 +763,7 @@ html, body {
 #doctorTable tbody tr td:last-child   { border-right: 0.5px solid var(--tddd); border-radius: 0 10px 10px 0; text-align: right; }
 #doctorTable tbody tr td:nth-child(2) { text-align: center; }
 
-/* Patient count badge – Figma: #EEEEEE bg, border-radius 2px */
+/* Patient count badges and time cells */
 .dc-badge {
   display: inline-block;
   background: var(--teee);
@@ -885,7 +776,6 @@ html, body {
   text-align: center;
 }
 
-/* Time cell */
 .dc-time {
   display: flex;
   align-items: center;
@@ -899,7 +789,7 @@ html, body {
 .dc-time.green { color: rgba(92,177,118,0.7); }
 .dc-time.red   { color: rgba(255,100,100,0.7); }
 
-/* Pagination – Figma: Navy-30 bg wrapper, Navy-300 active button */
+/* DataTables pagination styling */
 .dataTables_wrapper .dataTables_paginate {
   flex-shrink: 0;
   display: flex !important;
@@ -938,22 +828,10 @@ html, body {
   background: var(--white) !important;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   14a. SUPPRESS APEXCHARTS BUILT-IN LEGEND
-   All four charts use the custom HTML .cc-legend blocks below
-   each card — the built-in ApexCharts legend must be invisible.
-   This CSS rule is cache-independent: it kills the legend even
-   when the browser serves a stale dashboard.js that forgot
-   legend: { show: false }.
-   ══════════════════════════════════════════════════════════════ */
+/* Suppress built-in ApexCharts legends */
 .apexcharts-legend { display: none !important; }
 
-/* ══════════════════════════════════════════════════════════════
-   14b. CUSTOM FIGMA LEGENDS (HTML-based rendering)
-   ══════════════════════════════════════════════════════════════ */
-/* ══════════════════════════════════════════════════════════════
-   14b. CUSTOM FIGMA LEGENDS (HTML-based rendering)
-   ══════════════════════════════════════════════════════════════ */
+/* Custom HTML legends */
 .cc-legend {
   display: flex;
   justify-content: center;
@@ -965,9 +843,7 @@ html, body {
   min-height: 16px;
 }
 
-.cc-legend-sm {
-  gap: 6px;
-}
+.cc-legend-sm { gap: 6px; }
 
 .legend-item {
   display: flex;
@@ -981,10 +857,7 @@ html, body {
   white-space: nowrap;
 }
 
-.cc-legend-sm .legend-item {
-  font-size: 8.5px;
-  gap: 3px;
-}
+.cc-legend-sm .legend-item { font-size: 8.5px; gap: 3px; }
 
 .legend-dot {
   width: 8px;
@@ -994,12 +867,6 @@ html, body {
   flex-shrink: 0;
 }
 
-/* Per-series legend dot colours — match dashboard.js `colors` arrays exactly */
-/* Triage by Interval */
-.legend-col-triage-done        { background: #C6F0C2; }   /* column series 0 */
-.legend-col-triage-done-avg    { background: #72C090; }   /* area   series 1 */
-.legend-col-triage-notdone     { background: #DDDDDD; }   /* column series 2 */
-.legend-col-triage-notdone-avg { background: #999999; }   /* area   series 3 */
 /* Triage by Zone */
 .legend-col-zone-visits        { background: #C6F0C2; }
 .legend-col-zone-avg           { background: #72C090; }
