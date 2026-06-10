@@ -196,10 +196,9 @@ The entire dashboard fits in `100vh`. The grid math is exact:
 
 | Container           | Measurement              | Total     |
 |---------------------|--------------------------|-----------|
-| `.app-wrapper` rows | `5.5vh + 94.5vh`        | = 100vh ✓ |
-| `.main-content-area` columns | `4vw + 24vw + 72vw` | = 100vw ✓ |
-| `.charts-area` columns | `45vw + 27vw`        | = 72vw ✓  |
-| `.charts-area` rows | `33vh + 61.5vh`          | = 94.5vh ✓|
+| `.app-wrapper` rows | `5.19vh + 94.81vh`       | = 100vh ✓ |
+| `.main-content-area` columns | `5.21vw + 27.92vw + 66.87vw` | = 100vw ✓ |
+| `.charts-area` rows | `25.83vh (top) + 25.83vh (mid) + 39.44vh (bot)` | = 91.10vh (plus padding/gaps = 94.81vh) ✓ |
 
 Every container has `overflow: hidden`. Scrollbars are suppressed globally
 via `scrollbar-width: none` and `::-webkit-scrollbar { display: none }`.
